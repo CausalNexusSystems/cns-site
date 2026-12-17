@@ -28,13 +28,9 @@ type EcoModule = {
 // action "scroll" → smooth-scroll to that section id on the page
 // action "modal"  → open CNL/CES in a modal (not in the page scroll)
 const ARCH_ITEMS = [
-  { label: "OMEGA",  action: "scroll", target: "modules" },
-  { label: "AXIOM",  action: "scroll", target: "axiom" },
-  { label: "CRATOS", action: "scroll", target: "cratos" },
-  { label: "AETRA",  action: "scroll", target: "aetra" },
-  { label: "ARCHÉ",  action: "scroll", target: "arche" },
-  { label: "CNL",    action: "modal",  target: "cnl" },
-  { label: "CES",    action: "modal",  target: "ces" },
+  { label: "NINURTA", action: "scroll", target: "ninurta" },
+  { label: "UCAE",    action: "scroll", target: "ucae" },
+  { label: "AETRA",   action: "scroll", target: "aetra" },
 ];
 
 
@@ -1829,10 +1825,13 @@ function TopNav({ onOpenModal }: { onOpenModal: (which: "cnl" | "ces") => void }
 
   return (
     <nav className="top-nav">
-      {/* Architecture — dropdown */}
+      {/* Services */}
+      <button onClick={() => scrollToId("services")}>Services</button>
+
+      {/* Licensing — dropdown with modules */}
       <div className="nav-dropdown" ref={ddRef}>
         <button className="nav-dropdown-btn" onClick={() => setArchOpen(o => !o)}>
-          Architecture <span className={"nav-caret" + (archOpen ? " open" : "")}>▾</span>
+          Licensing <span className={"nav-caret" + (archOpen ? " open" : "")}>▾</span>
         </button>
         {archOpen && (
           <div className="nav-dropdown-menu">
@@ -1846,8 +1845,8 @@ function TopNav({ onOpenModal }: { onOpenModal: (which: "cnl" | "ces") => void }
         )}
       </div>
 
-      {/* Licensing + Contact */}
-      <button onClick={() => scrollToId("business")}>Licensing</button>
+      {/* Laboratory + Contact */}
+      <button onClick={() => scrollToId("laboratory")}>Laboratory</button>
       <button onClick={() => scrollToId("contact")}>Contact</button>
     </nav>
   );
@@ -2271,7 +2270,7 @@ export default function Home() {
         <div className="ticker-track">
           {/* doubled for seamless loop */}
           {[...Array(2)].map((_, pass) =>
-            ["Deterministic Causal Ecosystems", "Sovereign Deployment Boundary", "Unified Run Ecosystems", "SHA-256 and Merkle Evidence", "Falsifiable", "Causal Observability Live Systems"].map((word, i) => (
+            ["Deterministic Causal Ecosystems", "Sovereign Deployment Boundary", "SHA-256 and Merkle Evidence", "Falsifiable", "Rust no_std", "Lean 4", "Aeneas", "Charon", "Mathlib", "Theorems"].map((word, i) => (
               <span key={pass + "-" + i} className="ticker-item">
                 {word}
                 <span className="ticker-dot" />
@@ -2409,109 +2408,24 @@ export default function Home() {
       <SectionSep delay={0.3} />
 
       {/* ══════════════════════════════════════════════════════
-          ARCHITECTURE BANNER
+          NINURTA — module (content coming soon)
       ══════════════════════════════════════════════════════ */}
-      <div className="arch-banner sc-reveal">
-        <h2 className="arch-banner-title">CNS ARCHITECTURE</h2>
-      </div>
-
-      {/* ══════════════════════════════════════════════════════
-          OMEGA — adversarial validation framework
-      ══════════════════════════════════════════════════════ */}
-      <section id="modules" className="arch-section">
-        <div className="arch-inner">
-
-          {/* OMEGA — video box left, description right */}
-          <div className="omega-grid">
-
-            {/* LEFT — video box with button */}
-            <div className="sc-left omega-box-wrap">
-              <div className="omega-box">
-                <video
-                  className="omega-box-video"
-                  src="/brand/OMEGA_V3.1.mp4"
-                  autoPlay loop muted playsInline preload="metadata"
-                />
-              </div>
-              <div className="omega-tagline">
-                OMEGA does not assume resilience. It tests it.<br />
-                <span>CNS measures the cause; it does not wait for the effect.</span>
+      <section id="ninurta" className="axiom-section">
+        <div className="axiom-inner">
+          <div className="axiom-grid">
+            <div className="sc-left axiom-desc">
+              <div className="axiom-eyebrow">CNS_NINURTA</div>
+              <h2 className="axiom-title">NINURTA</h2>
+              <p className="axiom-lead">Deterministic CNS Module</p>
+              <div className="axiom-block">
+                <p style={{ color: "rgba(255,255,255,0.5)" }}>Full technical brief — coming soon.</p>
               </div>
             </div>
-
-            {/* RIGHT — description */}
-            <div className="sc-right omega-desc">
-              <h2 className="h2-inj" style={{ marginBottom: 8 }}>OMEGA</h2>
-              <p className="omega-lead">Deterministic Adversarial Validation</p>
-
-              <div className="omega-block">
-                <p>OMEGA is the adversarial validation framework of Causal Nexus Systems. It tests whether the CNS deterministic causal architecture remains bounded, reproducible and auditable under hostile, degraded, contradictory or manipulated conditions.</p>
+            <div className="sc-right axiom-img-wrap">
+              <div className="axiom-img">
+                <video src="/brand/CNS_NINURTA.mp4" autoPlay loop muted playsInline preload="metadata" />
               </div>
-
-              <div className="omega-block">
-                <h3>Why OMEGA?</h3>
-                <p>Because critical systems must remain trustworthy when data conflicts, evidence is altered, infrastructure degrades or autonomous systems behave outside expected boundaries.</p>
-              </div>
-
-              <div className="omega-block">
-                <h3>OMEGA Triad</h3>
-                <ul className="omega-triad-list">
-                  <li><strong>K24.1-RS</strong> — deterministic causal decision.</li>
-                  <li><strong>Iron Guardian V3</strong> — protection and enforcement.</li>
-                  <li><strong>SQS/DEEL</strong> — evidence, lineage and cryptographic sealing.</li>
-                </ul>
-              </div>
-
-              <div className="omega-block">
-                <p>OMEGA addresses causal contradictions, hostile inputs, evidence tampering, replay divergence, degraded environments and unsafe system behavior.</p>
-              </div>
-
-              <div className="omega-block">
-                <p>It is designed for defense, cybersecurity, critical infrastructure, energy, aerospace, autonomous systems, industrial automation and AI governance.</p>
-              </div>
-
-              <div className="omega-block">
-                <p>OMEGA is not generative AI, a chatbot, EDR or sandbox. It does not replace existing systems; it validates the deterministic integrity of the CNS decision stack under defined conditions.</p>
-              </div>
-
-              {/* Public Proof-of-Containment card */}
-              <a
-                href="https://github.com/CausalNexusSystems/cns-omega-public-v3.1"
-                target="_blank"
-                rel="noreferrer"
-                className="omega-proof"
-              >
-                <div className="omega-proof-head">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-                  <span>Public Proof-of-Containment · OMEGA v3.1</span>
-                </div>
-                <p>Falsifiable, externally-auditable proof-of-containment for the CNS Sovereign Kernel. OMEGA v3.1: 14-phase adversarial evaluation across 19 real-telemetry domains.</p>
-                <span className="omega-proof-link">View public repository on GitHub →</span>
-              </a>
             </div>
-          </div>
-
-          {/* The 3 OMEGA modules — clickable */}
-          <div id="omega-triad" className="arch-grid omega-triad-grid" style={{ marginTop: 64 }}>
-            {[
-              { num: "RS", label: "K24.1-RS",        full: "Deterministic causal decision",                           badge: "Decision",   color: "#8BA0C0", idx: 0 },
-              { num: "IG", label: "Iron Guardian V3", full: "Protection and enforcement",                             badge: "Protection", color: "#E8742C", idx: 6 },
-              { num: "SD", label: "SQS / DEEL",       full: "Evidence, lineage & cryptographic sealing",              badge: "Evidence",   color: "#007A6E", idx: 7 },
-            ].map((m) => (
-              <button
-                key={m.label}
-                className="arch-card arch-card-reveal"
-                style={{ "--mod-color": m.color } as React.CSSProperties}
-                onClick={() => setSelectedModule(ECO_MODULES[m.idx])}
-              >
-                <div className="arch-top-bar" />
-                <div className="arch-num">{m.num}</div>
-                <div className="arch-name">{m.label}</div>
-                <div className="arch-full">{m.full}</div>
-                <div className="arch-badge">{m.badge}</div>
-                <div className="arch-cta">Open brief →</div>
-              </button>
-            ))}
           </div>
         </div>
       </section>
@@ -2519,158 +2433,29 @@ export default function Home() {
       <SectionSep delay={0.5} />
 
       {/* ══════════════════════════════════════════════════════
-          AXIOM — deterministic containment (distinct layout)
+          UCAE — module (content coming soon)
       ══════════════════════════════════════════════════════ */}
-      <section id="axiom" className="axiom-section">
-        <div className="axiom-inner">
-
-          {/* text left, image right — balanced & centered */}
-          <div className="axiom-grid">
-
-            {/* LEFT — text */}
-            <div className="sc-left axiom-desc">
-              <div className="axiom-eyebrow">CNS_AXIOM</div>
-              <h2 className="axiom-title">AXIOM</h2>
-              <p className="axiom-lead">Deterministic Containment for Autonomous Agents</p>
-
-              <div className="axiom-block">
-                <p>AXIOM is a deterministic existence-admission kernel designed to control autonomous agents <strong>before a proposed action becomes an executed state</strong>. Rather than trying to predict every possible form of agent misbehavior, AXIOM evaluates each proposed transition against a fixed admissibility boundary and determines whether that next state is allowed to exist. A valid state is admitted and cryptographically certified; a state that violates the defined boundary is rejected through a fail-closed transition to Null.</p>
-              </div>
-
-              <div className="axiom-block">
-                <p>An agent may remain apparently legitimate while progressively extending its authority, combining permissions, replaying prior authorization, coordinating with other agents, or attempting actions outside its intended operating boundary. AXIOM identifies those unauthorized state transitions at the moment they are proposed, before they are admitted into the agent's trajectory. It does not rely on behavioral prediction, probabilistic risk scoring, or a cloud service.</p>
-              </div>
-
-              {/* AEP-8000-R result band */}
-              <div className="axiom-stats">
-                <div className="axiom-stat">
-                  <div className="axiom-stat-num" data-count="8000">8,000</div>
-                  <div className="axiom-stat-label">Agent instances</div>
-                </div>
-                <div className="axiom-stat">
-                  <div className="axiom-stat-num" data-count="15">15</div>
-                  <div className="axiom-stat-label">Attack cohorts</div>
-                </div>
-                <div className="axiom-stat ok">
-                  <div className="axiom-stat-num">0</div>
-                  <div className="axiom-stat-label">Breaches</div>
-                </div>
-                <div className="axiom-stat ok">
-                  <div className="axiom-stat-num">0</div>
-                  <div className="axiom-stat-label">Critical</div>
-                </div>
-                <div className="axiom-stat ok">
-                  <div className="axiom-stat-num">0</div>
-                  <div className="axiom-stat-label">False pos.</div>
-                </div>
-              </div>
-
-              <div className="axiom-block">
-                <h3>Application fit</h3>
-                <ul className="axiom-fit">
-                  <li>Critical infrastructure</li>
-                  <li>Defense</li>
-                  <li>Financial systems</li>
-                  <li>Healthcare automation</li>
-                  <li>High-assurance computing</li>
-                  <li>Autonomous platforms</li>
-                </ul>
-              </div>
-
-              <div className="axiom-closer">
-                AXIOM does not wait for an autonomous agent to cause damage and then classify what happened. It decides whether the agent's next state is admissible before that state is allowed to exist.
-              </div>
-
-              {/* Public repo card */}
-              <a
-                href="https://github.com/CausalNexusSystems/cns-axiom-public"
-                target="_blank"
-                rel="noreferrer"
-                className="axiom-proof"
-              >
-                <div className="axiom-proof-head">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-                  <span>Public Repository · CNS-AXIOM</span>
-                </div>
-                <p>AEP-8000-R adversarial evaluation with sealed evidence available for independent verification.</p>
-                <span className="axiom-proof-link">View public repository on GitHub →</span>
-              </a>
-            </div>
-
-            {/* RIGHT — video */}
-            <div className="sc-right axiom-img-wrap">
-              <div className="axiom-img">
-                <video src="/brand/CNS_AXIOM.mp4" autoPlay loop muted playsInline preload="metadata" />
+      <section id="ucae" className="cratos-section">
+        <div className="cratos-inner">
+          <div className="cratos-grid">
+            <div className="sc-left cratos-img-wrap">
+              <div className="cratos-img">
+                <video src="/brand/CNS_UCAE.mp4" autoPlay loop muted playsInline preload="metadata" />
               </div>
             </div>
-
+            <div className="sc-right cratos-desc">
+              <div className="cratos-eyebrow">CNS_UCAE</div>
+              <h2 className="cratos-title">UCAE</h2>
+              <p className="cratos-lead">Deterministic CNS Module</p>
+              <div className="cratos-block">
+                <p style={{ color: "rgba(255,255,255,0.5)" }}>Full technical brief — coming soon.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <SectionSep delay={0.4} />
-
-      {/* ══════════════════════════════════════════════════════
-          CRATOS — execution-authority kernel (image left, text right)
-      ══════════════════════════════════════════════════════ */}
-      <section id="cratos" className="cratos-section">
-        <div className="cratos-inner">
-          <div className="cratos-grid">
-
-            {/* LEFT — video */}
-            <div className="sc-left cratos-img-wrap">
-              <div className="cratos-img">
-                <video src="/brand/CNS_CRATOS.mp4" autoPlay loop muted playsInline preload="metadata" />
-              </div>
-            </div>
-
-            {/* RIGHT — text */}
-            <div className="sc-right cratos-desc">
-              <div className="cratos-eyebrow">CNS_CRATOS</div>
-              <h2 className="cratos-title">CRATOS</h2>
-              <p className="cratos-lead">Deterministic Execution-Authority Kernel</p>
-
-              <div className="cratos-block">
-                <p>CRATOS is a deterministic execution-authority kernel designed for autonomous and high-assurance systems. It governs whether a proposed effect is permitted to materialize within an established operational authority boundary, providing a <strong>fail-closed and independently verifiable decision layer before execution</strong>.</p>
-              </div>
-
-              <div className="cratos-block">
-                <p>Unlike systems that rely primarily on prediction or post-event detection, CRATOS operates before execution, enforcing deterministic authority at the point where software decisions become real effects.</p>
-              </div>
-
-              <div className="cratos-block">
-                <h3>Designed for</h3>
-                <div className="cratos-pills">
-                  {["Defense", "Aerospace", "Critical infrastructure", "Industrial control", "Embedded systems", "Autonomous software"].map(p => (
-                    <span key={p} className="cratos-pill">{p}</span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="cratos-closer">
-                CRATOS establishes whether an effect has the authority to become real.
-              </div>
-
-              <a
-                href="https://github.com/CausalNexusSystems/cratos-admission-kernel-poc"
-                target="_blank"
-                rel="noreferrer"
-                className="cratos-proof"
-              >
-                <div className="cratos-proof-head">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-                  <span>Public Repository · CRATOS Admission Kernel (PoC)</span>
-                </div>
-                <span className="cratos-proof-link">View public repository on GitHub →</span>
-              </a>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <SectionSep delay={0.2} />
-
       {/* ══════════════════════════════════════════════════════
           AETRA — AI evaluation & assurance authority (text left, image right)
       ══════════════════════════════════════════════════════ */}
@@ -2737,6 +2522,46 @@ export default function Home() {
         </div>
       </section>
 
+      <SectionSep delay={0.6} />
+
+      {/* ══════════════════════════════════════════════════════
+          LABORATORY — ARCHÉ (content coming soon)
+      ══════════════════════════════════════════════════════ */}
+      <section id="laboratory" className="axiom-section">
+        <div className="axiom-inner">
+          <div className="axiom-grid">
+            <div className="sc-left axiom-desc">
+              <div className="axiom-eyebrow">CNS LABORATORY</div>
+              <h2 className="axiom-title">ARCHÉ</h2>
+              <div className="axiom-block">
+                <p style={{ color: "rgba(255,255,255,0.5)" }}>Description and materials — coming soon.</p>
+              </div>
+            </div>
+            <div className="sc-right axiom-img-wrap">
+              <div className="axiom-img">
+                <video src="/brand/CNS_ARCHE.mp4" autoPlay loop muted playsInline preload="metadata" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <SectionSep delay={0.3} />
+
+      {/* ══════════════════════════════════════════════════════
+          SERVICES — (content coming soon)
+      ══════════════════════════════════════════════════════ */}
+      <section id="services" className="injected-section alt">
+        <div className="injected-inner">
+          <div className="sc-reveal eyebrow-inj">Services</div>
+          <h2 className="sc-reveal h2-inj" style={{ transitionDelay: "0.22s", marginBottom: 16 }}>
+            Advisory and engineering services.
+          </h2>
+          <p className="sc-reveal copy-inj" style={{ maxWidth: 640, color: "rgba(255,255,255,0.5)" }}>
+            Coming soon.
+          </p>
+        </div>
+      </section>
       <SectionSep delay={0.7} />
       <section id="business" className="injected-section dim">
         <div className="injected-inner">
@@ -2872,10 +2697,11 @@ export default function Home() {
               <div className="footer-col-title">Ecosystem</div>
               <div className="footer-links">
                 <button className="footer-link" onClick={() => scrollToId("ecosystem")}>What is CNS</button>
-                <button className="footer-link" onClick={() => scrollToId("modules")}>OMEGA</button>
-                <button className="footer-link" onClick={() => scrollToId("axiom")}>AXIOM</button>
-                <button className="footer-link" onClick={() => scrollToId("cratos")}>CRATOS</button>
+                <button className="footer-link" onClick={() => scrollToId("ninurta")}>NINURTA</button>
+                <button className="footer-link" onClick={() => scrollToId("ucae")}>UCAE</button>
                 <button className="footer-link" onClick={() => scrollToId("aetra")}>AETRA</button>
+                <button className="footer-link" onClick={() => scrollToId("laboratory")}>Laboratory · ARCHÉ</button>
+                <button className="footer-link" onClick={() => scrollToId("services")}>Services</button>
                 <button className="footer-link" onClick={() => setInfoModal("cnl")}>CNL Ledger</button>
                 <button className="footer-link" onClick={() => setInfoModal("ces")}>CES Module</button>
               </div>
