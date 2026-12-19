@@ -1230,6 +1230,15 @@ function GlobalStyles() {
         -webkit-mask-image: radial-gradient(ellipse at center, #000 58%, transparent 78%);
                 mask-image: radial-gradient(ellipse at center, #000 58%, transparent 78%);
       }
+      /* ARCHÉ: acento marfil-dorado de su imagen; imagen a la izquierda, sin marco */
+      #laboratory .cratos-desc { min-width: 0; }
+      #laboratory .cratos-eyebrow { color: #cdb98e; }
+      #laboratory .cratos-img { border: 0; box-shadow: none; border-radius: 0; background: transparent; overflow: visible; }
+      #laboratory .cratos-img video {
+        mix-blend-mode: screen;
+        -webkit-mask-image: radial-gradient(ellipse 52% 54% at 50% 48%, #000 62%, transparent 100%);
+                mask-image: radial-gradient(ellipse 52% 54% at 50% 48%, #000 62%, transparent 100%);
+      }
       @media (max-width: 560px) { .nin-stats { grid-template-columns: 1fr; } .nin-tabs { flex-wrap: wrap; } .nin-tab { padding: 10px 10px; } }
     `}</style>
   );
@@ -1860,21 +1869,21 @@ export default function Home() {
       <SectionSep delay={0.6} />
 
       {/* ══════════════════════════════════════════════════════
-          LABORATORY — ARCHÉ (content coming soon)
+          LABORATORY — ARCHÉ (image left, frameless; content coming soon)
       ══════════════════════════════════════════════════════ */}
-      <section id="laboratory" className="axiom-section">
-        <div className="axiom-inner">
-          <div className="axiom-grid">
-            <div className="sc-left axiom-desc">
-              <div className="axiom-eyebrow">CNS LABORATORY</div>
-              <h2 className="axiom-title">ARCHÉ</h2>
-              <div className="axiom-block">
-                <p style={{ color: "rgba(255,255,255,0.5)" }}>Description and materials — coming soon.</p>
+      <section id="laboratory" className="cratos-section">
+        <div className="cratos-inner">
+          <div className="cratos-grid">
+            <div className="sc-left cratos-img-wrap">
+              <div className="cratos-img">
+                <video src="/brand/CNS_ARCHE.mp4" autoPlay loop muted playsInline preload="metadata" />
               </div>
             </div>
-            <div className="sc-right axiom-img-wrap">
-              <div className="axiom-img">
-                <video src="/brand/CNS_ARCHE.mp4" autoPlay loop muted playsInline preload="metadata" />
+            <div className="sc-right cratos-desc">
+              <div className="cratos-eyebrow">CNS LABORATORY</div>
+              <h2 className="cratos-title">ARCHÉ</h2>
+              <div className="axiom-block">
+                <p style={{ color: "rgba(255,255,255,0.5)" }}>Description and materials — coming soon.</p>
               </div>
             </div>
           </div>
