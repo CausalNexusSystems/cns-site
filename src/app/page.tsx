@@ -1160,6 +1160,17 @@ function GlobalStyles() {
       .nin-pp-links a { font-size: 12px; font-weight: 600; color: #4fd2ff; text-decoration: none; }
       .nin-pp-links a:hover { text-decoration: underline; }
       #ninurta .axiom-desc { min-width: 0; }
+      /* UCAE: acento cian; mismas piezas que NINURTA */
+      #ucae .cratos-desc { min-width: 0; }
+      #ucae .cratos-eyebrow { color: #4fd2ff; }
+      #ucae .cratos-img { border-color: rgba(79,210,255,0.3); box-shadow: 0 12px 48px rgba(0,0,0,0.5), 0 0 60px rgba(79,210,255,0.08); }
+      #ucae .nin-stat.ok .nin-stat-num { color: #4fd2ff; }
+      #ucae .axiom-fit li { background: rgba(79,210,255,0.08); border-color: rgba(79,210,255,0.32); }
+      #ucae .axiom-proof { background: rgba(79,210,255,0.05); border-color: rgba(79,210,255,0.28); }
+      #ucae .axiom-proof:hover { background: rgba(79,210,255,0.09); border-color: rgba(79,210,255,0.55); }
+      #ucae .axiom-closer { background: rgba(79,210,255,0.06); border-color: rgba(79,210,255,0.25); border-left-color: #4fd2ff; }
+      #ucae .axiom-block h3, #ucae .axiom-block strong, #ucae .axiom-proof-head, #ucae .nin-contact a { color: #4fd2ff; }
+      #ucae .nin-list li strong { color: white; }
       /* NINURTA: acento verde de su imagen (rojo solo para lo bloqueado); imagen sin marco, fundida con el fondo */
       #ninurta .axiom-eyebrow,
       #ninurta .axiom-block h3,
@@ -1755,7 +1766,7 @@ export default function Home() {
       <SectionSep delay={0.5} />
 
       {/* ══════════════════════════════════════════════════════
-          UCAE — module (content coming soon)
+          UCAE — module (Description / Areas / Evidence / Pilots)
       ══════════════════════════════════════════════════════ */}
       <section id="ucae" className="cratos-section">
         <div className="cratos-inner">
@@ -1768,10 +1779,11 @@ export default function Home() {
             <div className="sc-right cratos-desc">
               <div className="cratos-eyebrow">CNS_UCAE</div>
               <h2 className="cratos-title">UCAE</h2>
-              <p className="cratos-lead">Deterministic CNS Module</p>
-              <div className="cratos-block">
-                <p style={{ color: "rgba(255,255,255,0.5)" }}>Full technical brief — coming soon.</p>
-              </div>
+              <p className="cratos-lead">Decisions that hold when sensors lie — a deterministic certifying kernel for autonomous systems</p>
+              <ul className="axiom-fit nin-stack">
+                {["Rust", "Lean 4", "Charon", "Aeneas", "Arm Cortex-M7", "Pre-registered on Bitcoin"].map(s => <li key={s}>{s}</li>)}
+              </ul>
+              <UcaePanel />
             </div>
           </div>
         </div>
@@ -2149,6 +2161,135 @@ const NINURTA_PREPRINTS: { id: string; title: string; doi: string; pdf: string }
   { id: "NINURTA-PUB-0002 · v1 · Dec 2026", title: "Where Must a Rollback-Resistant Agent Gate Write? Path Policies, Epoch-Scoped Witnesses, and Their Limits", doi: "10.5281/zenodo.24984536", pdf: "/ninurta/preprints/NINURTA-PUB-0002-v1_Rollback_Resistant_Gate.pdf" },
   { id: "NINURTA-PUB-0003 · v1 · Dec 2026", title: "Containing a Compromised Agent with a Hardware-Witnessed Effect Gate: A Pre-Registered Evaluation with Scripted, White-Box and Live Adversaries", doi: "10.5281/zenodo.24985178", pdf: "/ninurta/preprints/NINURTA-PUB-0003-v1_Compromised_Agent_Evaluation.pdf" },
 ];
+
+const UCAE_AREAS: [string, string][] = [
+  ["Autonomous aerospace", "Uncrewed aircraft and drone fleets, including AI agents that command them: a navigation or mission decision is admitted only if more sensor families would have to lie than the declared fault budget."],
+  ["Defense and national security", "Navigation and command under GNSS spoofing, jamming and sensor compromise: each decision states how many lying sources it survives, now and over the recent history."],
+  ["Space systems", "Satellite and launch-vehicle state estimation from redundant sensors, where a wrong decision cannot be undone and every certificate must be reproducible."],
+  ["Energy and critical infrastructure", "Grid, pipeline and industrial telemetry: a control or safety decision is certified against the number of corrupted sensors, with model error separated from attack."],
+  ["Autonomous vehicles and robotics", "Fused perception and positioning: a stop, go or route decision carries its certified radius instead of a confidence score that assumes honest sensors."],
+  ["Maritime and multi-domain operations", "Positioning and tracking from radar, AIS, GNSS and inertial sources, where some sources may be spoofed by design."],
+];
+
+const UCAE_PREPRINTS: { id: string; title: string; doi: string; pdf: string; note: string }[] = [
+  { id: "UCAE-PUB-0001 · v2 · Dec 2026", title: "Exact Temporal Adversarial Radii for Secure State Estimation with Interval Evidence: Peak, Persistent and Total Corruption Budgets, Coupled Dynamics, and Certified Dynamics Trust", doi: "10.5281/zenodo.24950773", pdf: "/ucae/preprints/UCAE-PUB-0001-v2_Temporal_Adversarial_Radii.pdf", note: "Version 2 adds the proofs on the code and the silicon campaign. Version 1: DOI 10.5281/zenodo.24377673." },
+];
+
+function UcaePanel() {
+  const [tab, setTab] = useState<"description" | "areas" | "evidence" | "pilots">("description");
+  const tabs: [typeof tab, string][] = [["description", "Description"], ["areas", "Areas"], ["evidence", "Preprints & Evidence"], ["pilots", "Pilots & Licensing"]];
+  return (
+    <div>
+      <div className="nin-tabs" role="tablist">
+        {tabs.map(([k, label]) => (
+          <button key={k} role="tab" aria-selected={tab === k} className={`nin-tab${tab === k ? " on" : ""}`} onClick={() => setTab(k)}>{label}</button>
+        ))}
+      </div>
+
+      {tab === "description" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <h3>The problem</h3>
+            <p>Autonomous systems act on fused sensor evidence, and sensors can be spoofed, jammed or faulty. Typical fusion returns an estimate and a confidence that assume the sensors are honest. Nobody can say how many sources would have to lie for the decision to be wrong — and when states are linked by physics, an attacker must also explain the past.</p>
+          </div>
+          <div className="axiom-block">
+            <h3>What UCAE guarantees</h3>
+            <ul className="nin-list">
+              <li><strong>A certified radius for every decision.</strong> The exact minimum number of sensor families that would have to lie for the decision to be wrong — at the decision step, at the worst step, persistently and in total over the window. Below it the decision holds, and the bound is tight.</li>
+              <li><strong>Lies the evidence already proves.</strong> When the evidence itself is inconsistent, UCAE counts the families that must have lied.</li>
+              <li><strong>Model error separated from attack.</strong> Certified numbers for the model error a decision tolerates and for the relaxation that would explain inconsistent evidence, against a declared physical bound.</li>
+              <li><strong>Fail-closed.</strong> A claim is admitted only if its radius exceeds the declared fault budget.</li>
+            </ul>
+          </div>
+          <div className="axiom-block">
+            <h3>Built and proven</h3>
+            <ul className="nin-list">
+              <li><strong>Rust core</strong> — deterministic, exact integer arithmetic, <code>no_std</code>.</li>
+              <li><strong>Lean 4 on the code</strong> — 197 named theorems, on the code Charon and Aeneas generate from the Rust implementation, prove that it terminates without error and returns exactly the mathematical definitions within declared bounds; 53 more on the models. No <code>sorry</code>.</li>
+              <li><strong>On silicon</strong> — Arm Cortex-M7 (NXP i.MX RT1060) at 600 MHz, bit-identical to a 64-bit processor.</li>
+              <li><strong>Attacks nobody could choose</strong> — every attack instance derived from a Bitcoin block committed before it was mined.</li>
+            </ul>
+          </div>
+          <div className="nin-stats">
+            <div className="nin-stat ok"><div className="nin-stat-num">0 / 2,511</div><div className="nin-stat-label">wrong claims admitted on the silicon, checked against brute-force oracles</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">0 / 3,000</div><div className="nin-stat-label">single-bit faults in evidence, certificates and policy left undetected</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">900 s</div><div className="nin-stat-label">2,326,080 hostile frames with no deviation from the first pass</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">47 flights</div><div className="nin-stat-label">real fixed-wing UAV flights (public ALFA dataset): no false alarm</div></div>
+          </div>
+          <div className="axiom-closer">U.S. provisional patent applications 64/183,470 and 64/213,817.</div>
+          <p className="nin-note">Figures from the published preprint (Preprints &amp; Evidence tab), with its stated scope and limits.</p>
+        </div>
+      )}
+
+      {tab === "areas" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <p>Wherever an autonomous system must act on redundant sensor evidence that an adversary or a fault may corrupt, and the decision has to state how much corruption it survives.</p>
+          </div>
+          <div>
+            {UCAE_AREAS.map(([t, d], i) => (
+              <div key={t} className="nin-area">
+                <div className="nin-area-n">{String(i + 1).padStart(2, "0")}</div>
+                <div><div className="nin-area-t">{t}</div><div className="nin-area-d">{d}</div></div>
+              </div>
+            ))}
+          </div>
+          <p className="nin-note">UCAE is a research-stage module. These areas describe where the mechanism applies, not certified deployments.</p>
+        </div>
+      )}
+
+      {tab === "evidence" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <p>Open access on Zenodo. A preprint, not peer reviewed; it reports its own limits.</p>
+          </div>
+          <div className="nin-pp">
+            {UCAE_PREPRINTS.map(p => (
+              <div key={p.doi} className="axiom-proof">
+                <div className="axiom-proof-head">{p.id}</div>
+                <p>{p.title}</p>
+                <div className="nin-pp-links">
+                  <a href={p.pdf} target="_blank" rel="noopener noreferrer">PDF ↗</a>
+                  <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer">DOI {p.doi} ↗</a>
+                </div>
+                <p className="nin-note">{p.note}</p>
+              </div>
+            ))}
+            <div className="axiom-proof">
+              <div className="axiom-proof-head">Verify it yourself · sealed trial records</div>
+              <p>The records of the sealed trial of November 2026, run with and without network, with their Bitcoin timestamp proof, Merkle inclusion proofs for every file and offline verification tools. No account or NDA needed.</p>
+              <div className="nin-pp-links">
+                <a href="https://github.com/CausalNexusSystems/cns-ucae-evidence" target="_blank" rel="noopener noreferrer">GitHub: cns-ucae-evidence ↗</a>
+                <a href="https://github.com/CausalNexusSystems/cns-ucae-evidence/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0 ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab === "pilots" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <p>UCAE is available for evaluation under a pilot program and for licensing. A pilot runs UCAE on your own sensors, models and decisions, in your environment, with the same discipline as our published work: a pre-registered plan, controls that must fail, and sealed evidence you keep.</p>
+          </div>
+          <div className="axiom-block">
+            <h3>What a pilot requires</h3>
+            <ul className="nin-list">
+              <li><strong>A defined decision.</strong> The claims to certify — position, altitude, track, a safety condition — and the sensor families that support them.</li>
+              <li><strong>A declared model.</strong> The fault budget and the physical bounds on the dynamics; we verify them before the pilot starts.</li>
+              <li><strong>An environment you control.</strong> On-premises or air-gapped, on a dedicated Arm Cortex-M7 board or hardware agreed in the pilot plan; no dependency on our infrastructure.</li>
+              <li><strong>A pre-registered pilot plan and a mutual NDA.</strong> Success criteria and attack scenarios are fixed and timestamped before the pilot begins.</li>
+            </ul>
+          </div>
+          <div className="axiom-closer nin-contact">
+            Pilots and licensing: <a href="mailto:admin@causalnexussystems.com">admin@causalnexussystems.com</a> · <a href="mailto:anthonymoreno@causalnexussystems.com">anthonymoreno@causalnexussystems.com</a>
+          </div>
+          <p className="nin-note">UCAE is a research-stage module covered by U.S. provisional patent applications 64/183,470 and 64/213,817. Pilot terms are agreed case by case.</p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function NinurtaPanel() {
   const [tab, setTab] = useState<"description" | "areas" | "preprints" | "pilots">("description");
