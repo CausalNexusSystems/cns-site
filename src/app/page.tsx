@@ -1778,6 +1778,28 @@ function GlobalStyles() {
       .nin-pp-links a { font-size: 12px; font-weight: 600; color: #4fd2ff; text-decoration: none; }
       .nin-pp-links a:hover { text-decoration: underline; }
       #ninurta .axiom-desc { min-width: 0; }
+      /* NINURTA: acento verde de su imagen (rojo solo para lo bloqueado); imagen sin marco, fundida con el fondo */
+      #ninurta .axiom-eyebrow,
+      #ninurta .axiom-block h3,
+      #ninurta .axiom-block strong,
+      #ninurta .axiom-proof-head,
+      #ninurta .nin-area-n,
+      #ninurta .nin-pp-links a,
+      #ninurta .nin-contact a { color: #00c87a; }
+      #ninurta .nin-tab.on { color: #00c87a; border-color: #00c87a; }
+      #ninurta .nin-list li::before { background: #00c87a; }
+      #ninurta .axiom-fit li { background: rgba(0,200,122,0.08); border-color: rgba(0,200,122,0.32); }
+      #ninurta .axiom-proof { background: rgba(0,200,122,0.05); border-color: rgba(0,200,122,0.28); }
+      #ninurta .axiom-proof:hover { background: rgba(0,200,122,0.09); border-color: rgba(0,200,122,0.55); }
+      #ninurta .axiom-closer { background: rgba(0,200,122,0.06); border-color: rgba(0,200,122,0.25); border-left-color: #00c87a; }
+      #ninurta .nin-list li strong { color: white; }
+      #ninurta .nin-bad { color: #e5484d; font-weight: 600; }
+      #ninurta .axiom-img { border: 0; box-shadow: none; border-radius: 0; background: transparent; overflow: visible; }
+      #ninurta .axiom-img video {
+        mix-blend-mode: screen;
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 58%, transparent 78%);
+                mask-image: radial-gradient(ellipse at center, #000 58%, transparent 78%);
+      }
       @media (max-width: 560px) { .nin-stats { grid-template-columns: 1fr; } .nin-tabs { flex-wrap: wrap; } .nin-tab { padding: 10px 10px; } }
     `}</style>
   );
@@ -2846,7 +2868,7 @@ function NinurtaPanel() {
             </ul>
           </div>
           <div className="nin-stats">
-            <div className="nin-stat ok"><div className="nin-stat-num">0 / 4,516</div><div className="nin-stat-label">attacks by a fully compromised agent on a compromised host got through (3,076 without the gate)</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">0 / 4,516</div><div className="nin-stat-label">attacks by a fully compromised agent on a compromised host got through (<span className="nin-bad">3,076</span> without the gate)</div></div>
             <div className="nin-stat ok"><div className="nin-stat-num">97 → 0</div><div className="nin-stat-label">approved effects repeated by a rewindable counter, versus NINURTA</div></div>
             <div className="nin-stat ok"><div className="nin-stat-num">0</div><div className="nin-stat-label">guarantee violations in 30,000 white-box adversarial sessions (1,057,659 orders)</div></div>
             <div className="nin-stat ok"><div className="nin-stat-num">28 / 28</div><div className="nin-stat-label">live-model attacks that beat an undefended agent were stopped</div></div>
@@ -2915,8 +2937,8 @@ function NinurtaPanel() {
               <li><strong>A technical briefing</strong> with our engineering team, and a path to an evaluation, OEM or commercial license.</li>
             </ul>
           </div>
-          <div className="axiom-closer">
-            Pilots and licensing: <a href="mailto:admin@causalnexussystems.com" style={{ color: "#4fd2ff" }}>admin@causalnexussystems.com</a> · <a href="mailto:anthonymoreno@causalnexussystems.com" style={{ color: "#4fd2ff" }}>anthonymoreno@causalnexussystems.com</a>
+          <div className="axiom-closer nin-contact">
+            Pilots and licensing: <a href="mailto:admin@causalnexussystems.com">admin@causalnexussystems.com</a> · <a href="mailto:anthonymoreno@causalnexussystems.com">anthonymoreno@causalnexussystems.com</a>
           </div>
           <p className="nin-note">NINURTA is a research-stage module covered by U.S. provisional patent applications 64/202,894 and 64/213,629. Pilot terms are agreed case by case.</p>
         </div>
