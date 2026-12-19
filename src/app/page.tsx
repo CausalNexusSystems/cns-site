@@ -2118,7 +2118,6 @@ export default function Home() {
                 <span className="footer-link" style={{ cursor: "default" }}>AETRA · #64/169,631 · #64/214,415</span>
                 <span className="footer-link" style={{ cursor: "default" }}>UCAE · #64/183,470 · #64/213,817</span>
                 <span className="footer-link" style={{ cursor: "default" }}>NINURTA · #64/202,894 · #64/213,629</span>
-                <span className="footer-link" style={{ cursor: "default", color: "rgba(255,255,255,0.4)", marginTop: 4 }}>Utility deadline May 2027</span>
               </div>
             </div>
           </div>
