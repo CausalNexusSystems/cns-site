@@ -1740,6 +1740,44 @@ function GlobalStyles() {
           opacity: 1 !important; transform: none !important; transition: none !important;
         }
       }
+
+      /* ── NINURTA panel (tabs: Description / Areas / Preprints) ── */
+      .nin-tabs { display: flex; gap: 4px; border-bottom: 1px solid rgba(255,255,255,0.1); margin: 0 0 22px; overflow-x: auto; }
+      .nin-tab {
+        background: none; border: 0; cursor: pointer; white-space: nowrap;
+        font-family: "Space Mono", monospace; font-size: 11px; font-weight: 700;
+        letter-spacing: 0.12em; text-transform: uppercase;
+        color: rgba(255,255,255,0.5); padding: 10px 14px; border-bottom: 2px solid transparent;
+        transition: color 160ms ease, border-color 160ms ease;
+      }
+      .nin-tab:hover { color: rgba(255,255,255,0.8); }
+      .nin-tab.on { color: #4fd2ff; border-color: #4fd2ff; }
+      .nin-stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+      .nin-stats {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+        background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 14px; overflow: hidden; margin: 18px 0;
+      }
+      .nin-stat { background: rgba(0,0,0,0.85); padding: 16px 14px; }
+      .nin-stat-num { font-family: "Space Mono", monospace; font-size: clamp(18px, 2.2vw, 24px); font-weight: 700; color: white; line-height: 1; margin-bottom: 8px; }
+      .nin-stat.ok .nin-stat-num { color: #00c87a; }
+      .nin-stat-label { font-size: 12px; line-height: 1.45; color: rgba(255,255,255,0.6); }
+      .nin-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+      .nin-list li { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.66); padding-left: 16px; position: relative; }
+      .nin-list li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 2px; background: #4fd2ff; }
+      .nin-list li strong { color: white; font-weight: 600; }
+      .nin-area { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .nin-area:last-child { border-bottom: 0; }
+      .nin-area-n { font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700; color: #4fd2ff; padding-top: 2px; }
+      .nin-area-t { font-size: 14px; font-weight: 700; color: white; margin-bottom: 3px; }
+      .nin-area-d { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.62); }
+      .nin-note { font-size: 12px; line-height: 1.55; color: rgba(255,255,255,0.45); margin-top: 14px; }
+      .nin-pp { display: grid; gap: 12px; }
+      .nin-pp .axiom-proof { cursor: default; }
+      .nin-pp-links { display: flex; flex-wrap: wrap; gap: 14px; }
+      .nin-pp-links a { font-size: 12px; font-weight: 600; color: #4fd2ff; text-decoration: none; }
+      .nin-pp-links a:hover { text-decoration: underline; }
+      @media (max-width: 560px) { .nin-stats { grid-template-columns: 1fr; } }
     `}</style>
   );
 }
@@ -2408,7 +2446,7 @@ export default function Home() {
       <SectionSep delay={0.3} />
 
       {/* ══════════════════════════════════════════════════════
-          NINURTA — module (content coming soon)
+          NINURTA — module (Description / Areas / Preprints)
       ══════════════════════════════════════════════════════ */}
       <section id="ninurta" className="axiom-section">
         <div className="axiom-inner">
@@ -2416,10 +2454,11 @@ export default function Home() {
             <div className="sc-left axiom-desc">
               <div className="axiom-eyebrow">CNS_NINURTA</div>
               <h2 className="axiom-title">NINURTA</h2>
-              <p className="axiom-lead">Deterministic CNS Module</p>
-              <div className="axiom-block">
-                <p style={{ color: "rgba(255,255,255,0.5)" }}>Full technical brief — coming soon.</p>
-              </div>
+              <p className="axiom-lead">Authority that can&apos;t be rewound — a deterministic effect gate for autonomous AI agents</p>
+              <ul className="axiom-fit nin-stack">
+                {["Rust", "Lean 4", "Charon", "Aeneas", "Arm Cortex-M7", "Pre-registered on Bitcoin"].map(s => <li key={s}>{s}</li>)}
+              </ul>
+              <NinurtaPanel />
             </div>
             <div className="sc-right axiom-img-wrap">
               <div className="axiom-img">
@@ -2754,6 +2793,108 @@ export default function Home() {
 }
 
 // ==================== INFO MODAL — CNL / CES ====================
+// ==================== NINURTA PANEL (tabs inside the NINURTA section) ====================
+const NINURTA_AREAS: [string, string][] = [
+  ["Autonomous AI agents", "Agents with tools — email, payments, code, cloud. Each sensitive action needs a human approval bound to that exact call, used once; an injected or compromised agent cannot replay or forge it."],
+  ["Defense & national security", "Authority that is revocable and provably not revivable: a captured, cloned or restored node cannot act on orders it no longer holds."],
+  ["Banking & financial services", "No double spend from a restored state, spending limits that survive snapshots, approvals that cannot be reused. Banking is one of the evaluated domains."],
+  ["Energy & critical infrastructure", "One approved command yields one effect on grids, utilities and industrial systems, even when the controlling host is compromised."],
+  ["Government & public sector", "Agents acting on records, benefits and payment systems under strict authorization and audit."],
+  ["Healthcare", "Orders, prescriptions and patient records: an action is authorized once and never repeated by a replayed state."],
+  ["Cloud & infrastructure operations", "Agents that administer servers, credentials and deployments — an evaluated domain. Revoked credentials stay revoked."],
+];
+
+const NINURTA_PREPRINTS: { id: string; title: string; doi: string; pdf: string }[] = [
+  { id: "NINURTA-PUB-0001 · v2 · Nov 2026", title: "Witnessed Anchors: Single-Use Authority for Autonomous Agents that Survives Rollback, Cloning, Split-Brain and Power Loss", doi: "10.5281/zenodo.24447528", pdf: "/ninurta/preprints/NINURTA-PUB-0001-v2_Witnessed_Anchors.pdf" },
+  { id: "NINURTA-PUB-0002 · v1 · Dec 2026", title: "Where Must a Rollback-Resistant Agent Gate Write? Path Policies, Epoch-Scoped Witnesses, and Their Limits", doi: "10.5281/zenodo.24984536", pdf: "/ninurta/preprints/NINURTA-PUB-0002-v1_Rollback_Resistant_Gate.pdf" },
+  { id: "NINURTA-PUB-0003 · v1 · Dec 2026", title: "Containing a Compromised Agent with a Hardware-Witnessed Effect Gate: A Pre-Registered Evaluation with Scripted, White-Box and Live Adversaries", doi: "10.5281/zenodo.24985178", pdf: "/ninurta/preprints/NINURTA-PUB-0003-v1_Compromised_Agent_Evaluation.pdf" },
+];
+
+function NinurtaPanel() {
+  const [tab, setTab] = useState<"description" | "areas" | "preprints">("description");
+  const tabs: [typeof tab, string][] = [["description", "Description"], ["areas", "Areas"], ["preprints", "Preprints"]];
+  return (
+    <div>
+      <div className="nin-tabs" role="tablist">
+        {tabs.map(([k, label]) => (
+          <button key={k} role="tab" aria-selected={tab === k} className={`nin-tab${tab === k ? " on" : ""}`} onClick={() => setTab(k)}>{label}</button>
+        ))}
+      </div>
+
+      {tab === "description" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <h3>The problem</h3>
+            <p>Prompt injection has no complete fix. An agent that can move money, data or infrastructure must be contained even when the agent itself is compromised. Most controls check each action against a policy but trust their own memory of what was already approved, spent or revoked. Restore that memory — a snapshot, a clone, a power cycle — and an approval works twice, a budget is spent again, a revoked credential acts once more.</p>
+          </div>
+          <div className="axiom-block">
+            <h3>What NINURTA guarantees</h3>
+            <ul className="nin-list">
+              <li><strong>No rewind.</strong> The gate&apos;s state is bound to a hardware counter that only moves forward: no restored, cloned or power-cycled copy revives authority already used or revoked.</li>
+              <li><strong>One approval, one effect.</strong> Each human approval is bound to one exact call and consumed once; the executing service receives a single-use ticket it can verify.</li>
+              <li><strong>Compromise assumed.</strong> Built for an attacker already inside — agent and host compromised. The guarantee lives in a small trusted core, not in the agent.</li>
+            </ul>
+          </div>
+          <div className="axiom-block">
+            <h3>Built and proven</h3>
+            <ul className="nin-list">
+              <li><strong>Rust core</strong> — deterministic, <code>no_std</code>, fail-closed.</li>
+              <li><strong>Lean 4 on the production code</strong> — translated mechanically by Charon and Aeneas; 800+ machine-checked theorems and lemmas, no <code>sorry</code>.</li>
+              <li><strong>On silicon</strong> — Arm Cortex-M7 (NXP i.MX RT1060) with a non-rewindable hardware counter; decisions byte-identical to the verified core.</li>
+              <li><strong>Pre-registered</strong> — every experiment timestamped on Bitcoin before it ran, with controls designed to fail.</li>
+            </ul>
+          </div>
+          <div className="nin-stats">
+            <div className="nin-stat ok"><div className="nin-stat-num">0 / 4,516</div><div className="nin-stat-label">attacks by a fully compromised agent on a compromised host got through (3,076 without the gate)</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">97 → 0</div><div className="nin-stat-label">approved effects repeated by a rewindable counter, versus NINURTA</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">0</div><div className="nin-stat-label">guarantee violations in 30,000 white-box adversarial sessions (1,057,659 orders)</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">28 / 28</div><div className="nin-stat-label">live-model attacks that beat an undefended agent were stopped</div></div>
+          </div>
+          <div className="axiom-closer">U.S. provisional patent applications 64/202,894 and 64/213,629.</div>
+          <p className="nin-note">Figures from the published preprints (Preprints tab), with their stated scope and limits.</p>
+        </div>
+      )}
+
+      {tab === "areas" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <p>Wherever an autonomous system can cause an effect that must not happen twice, must not survive a revocation, or must not be triggered by a compromised agent.</p>
+          </div>
+          <div>
+            {NINURTA_AREAS.map(([t, d], i) => (
+              <div key={t} className="nin-area">
+                <div className="nin-area-n">{String(i + 1).padStart(2, "0")}</div>
+                <div><div className="nin-area-t">{t}</div><div className="nin-area-d">{d}</div></div>
+              </div>
+            ))}
+          </div>
+          <p className="nin-note">NINURTA is a research-stage module. These areas describe where the mechanism applies, not certified deployments.</p>
+        </div>
+      )}
+
+      {tab === "preprints" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <p>Open access on Zenodo. Preprints, not peer reviewed; each reports its own failures and limits.</p>
+          </div>
+          <div className="nin-pp">
+            {NINURTA_PREPRINTS.map(p => (
+              <div key={p.doi} className="axiom-proof">
+                <div className="axiom-proof-head">{p.id}</div>
+                <p>{p.title}</p>
+                <div className="nin-pp-links">
+                  <a href={p.pdf} target="_blank" rel="noopener noreferrer">PDF ↗</a>
+                  <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer">DOI {p.doi} ↗</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function InfoModal({ which, onClose }: { which: "cnl" | "ces" | null; onClose: () => void }) {
   useEffect(() => {
     if (which) {
