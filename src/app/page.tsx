@@ -1896,13 +1896,14 @@ export default function Home() {
           <p className="sc-reveal copy-inj" style={{ maxWidth: 680, marginBottom: 44, transitionDelay: "0.44s" }}>
             We review AI systems with the same method our own modules are held to: criteria sealed before testing,
             attacks with controls that must fail, and evidence you can re-check without trusting us.
+            Reviews run on CNS AETRA; formal proofs follow the method used for CNS UCAE.
           </p>
 
           <div className="lic-grid">
             <div className="sc-scale lic-card" style={{ transitionDelay: "0.22s" }}>
               <div className="lic-eye">Review</div>
               <div className="lic-title">AI System{"\n"}Review</div>
-              <div className="lic-desc">Your claims about an AI agent or model, tested before your customers, auditors or insurers ask.</div>
+              <div className="lic-desc">Your claims about an AI agent or model, tested before your customers, auditors or insurers ask. Including AI-enabled sensors scored against an uncertain reference (TSPI, instrumentation).</div>
               <ul className="lic-list">
                 {["Pre-registered, sealed test plan", "Adversarial testing with negative controls", "Every finding reproducible", "Remediation options for each finding"].map(item => (
                   <li key={item}><span>·</span>{item}</li>
@@ -1925,7 +1926,7 @@ export default function Home() {
             <div className="sc-scale lic-card" style={{ transitionDelay: "0.75s" }}>
               <div className="lic-eye">Formal</div>
               <div className="lic-title">Proof on{"\n"}the Code</div>
-              <div className="lic-desc">For safety-critical logic: machine-checked theorems on the code that actually runs.</div>
+              <div className="lic-desc">For safety-critical logic: machine-checked theorems on the code that actually runs. Scope agreed after a feasibility round; code outside the verifiable subset is rewritten as an equivalence-tested candidate.</div>
               <ul className="lic-list">
                 {["Rust translated to Lean 4", "Zero unproved steps, standard axioms only", "Code mutants that must break each proof", "Bit-exact replay on target hardware"].map(item => (
                   <li key={item}><span>·</span>{item}</li>
@@ -1937,7 +1938,8 @@ export default function Home() {
           <div className="sc-reveal lic-nda" style={{ transitionDelay: "1.1s" }}>
             <div>
               <strong>Every report says what it does not claim.</strong>
-              <p>Signed by a named engineer. No certifications sold, no guarantees implied. Our own modules are published the same way: preprints and public evidence repositories with offline verifiers.</p>
+              <p>Signed by a named engineer. No certifications sold, no guarantees implied. Our own modules are published the same way: preprints, and for UCAE a public evidence repository with offline verifiers.</p>
+              <p style={{ marginTop: 8 }}>How it starts: scoping &rarr; sealed test plan &rarr; testing &rarr; signed report.</p>
             </div>
             <button className="btnPrimary" onClick={() => scrollToId("contact")} style={{ whiteSpace: "nowrap" }}>
               Request a Review →
