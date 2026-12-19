@@ -1160,17 +1160,54 @@ function GlobalStyles() {
       .nin-pp-links a { font-size: 12px; font-weight: 600; color: #4fd2ff; text-decoration: none; }
       .nin-pp-links a:hover { text-decoration: underline; }
       #ninurta .axiom-desc { min-width: 0; }
-      /* UCAE: acento cian; mismas piezas que NINURTA */
+      /* UCAE: acento dorado de su imagen; imagen sin marco, fundida con el fondo (como NINURTA) */
       #ucae .cratos-desc { min-width: 0; }
-      #ucae .cratos-eyebrow { color: #4fd2ff; }
-      #ucae .cratos-img { border-color: rgba(79,210,255,0.3); box-shadow: 0 12px 48px rgba(0,0,0,0.5), 0 0 60px rgba(79,210,255,0.08); }
-      #ucae .nin-stat.ok .nin-stat-num { color: #4fd2ff; }
-      #ucae .axiom-fit li { background: rgba(79,210,255,0.08); border-color: rgba(79,210,255,0.32); }
-      #ucae .axiom-proof { background: rgba(79,210,255,0.05); border-color: rgba(79,210,255,0.28); }
-      #ucae .axiom-proof:hover { background: rgba(79,210,255,0.09); border-color: rgba(79,210,255,0.55); }
-      #ucae .axiom-closer { background: rgba(79,210,255,0.06); border-color: rgba(79,210,255,0.25); border-left-color: #4fd2ff; }
-      #ucae .axiom-block h3, #ucae .axiom-block strong, #ucae .axiom-proof-head, #ucae .nin-contact a { color: #4fd2ff; }
+      #ucae .cratos-eyebrow,
+      #ucae .axiom-block h3,
+      #ucae .axiom-block strong,
+      #ucae .axiom-proof-head,
+      #ucae .nin-area-n,
+      #ucae .nin-pp-links a,
+      #ucae .nin-contact a,
+      #ucae .nin-stat.ok .nin-stat-num { color: #d6b46e; }
+      #ucae .nin-tab.on { color: #d6b46e; border-color: #d6b46e; }
+      #ucae .nin-list li::before { background: #d6b46e; }
       #ucae .nin-list li strong { color: white; }
+      #ucae .axiom-fit li { background: rgba(214,180,110,0.08); border-color: rgba(214,180,110,0.32); }
+      #ucae .axiom-proof { background: rgba(214,180,110,0.05); border-color: rgba(214,180,110,0.28); }
+      #ucae .axiom-proof:hover { background: rgba(214,180,110,0.09); border-color: rgba(214,180,110,0.55); }
+      #ucae .axiom-closer { background: rgba(214,180,110,0.06); border-color: rgba(214,180,110,0.25); border-left-color: #d6b46e; }
+      #ucae .cratos-img { border: 0; box-shadow: none; border-radius: 0; background: transparent; overflow: visible; }
+      #ucae .cratos-img video {
+        mix-blend-mode: screen;
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 58%, transparent 78%);
+                mask-image: radial-gradient(ellipse at center, #000 58%, transparent 78%);
+      }
+      /* AETRA: acento azul de su imagen; imagen sin marco, fundida con el fondo (como NINURTA) */
+      #aetra .aetra-desc { min-width: 0; }
+      #aetra .aetra-eyebrow,
+      #aetra .aetra-motto,
+      #aetra .axiom-block h3,
+      #aetra .axiom-block strong,
+      #aetra .axiom-proof-head,
+      #aetra .nin-area-n,
+      #aetra .nin-pp-links a,
+      #aetra .nin-contact a,
+      #aetra .nin-stat.ok .nin-stat-num { color: #6aaed6; }
+      #aetra .aetra-motto { background: rgba(106,174,214,0.08); border-color: rgba(106,174,214,0.3); }
+      #aetra .nin-tab.on { color: #6aaed6; border-color: #6aaed6; }
+      #aetra .nin-list li::before { background: #6aaed6; }
+      #aetra .nin-list li strong { color: white; }
+      #aetra .axiom-fit li { background: rgba(106,174,214,0.08); border-color: rgba(106,174,214,0.32); }
+      #aetra .axiom-proof { background: rgba(106,174,214,0.05); border-color: rgba(106,174,214,0.28); }
+      #aetra .axiom-proof:hover { background: rgba(106,174,214,0.09); border-color: rgba(106,174,214,0.55); }
+      #aetra .axiom-closer { background: rgba(106,174,214,0.06); border-color: rgba(106,174,214,0.25); border-left-color: #6aaed6; }
+      #aetra .aetra-img { border: 0; box-shadow: none; border-radius: 0; background: transparent; overflow: visible; }
+      #aetra .aetra-img video {
+        mix-blend-mode: screen;
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 58%, transparent 78%);
+                mask-image: radial-gradient(ellipse at center, #000 58%, transparent 78%);
+      }
       /* NINURTA: acento verde de su imagen (rojo solo para lo bloqueado); imagen sin marco, fundida con el fondo */
       #ninurta .axiom-eyebrow,
       #ninurta .axiom-block h3,
@@ -1791,7 +1828,7 @@ export default function Home() {
 
       <SectionSep delay={0.4} />
       {/* ══════════════════════════════════════════════════════
-          AETRA — AI evaluation & assurance authority (text left, image right)
+          AETRA — AI test & evaluation authority (Description / Areas / Preprints / Pilots)
       ══════════════════════════════════════════════════════ */}
       <section id="aetra" className="aetra-section">
         <div className="aetra-inner">
@@ -1801,48 +1838,12 @@ export default function Home() {
             <div className="sc-left aetra-desc">
               <div className="aetra-eyebrow">CNS_AETRA</div>
               <h2 className="aetra-title">AETRA</h2>
-              <p className="aetra-lead">Deterministic AI Evaluation and Assurance Authority</p>
+              <p className="aetra-lead">Verdicts on AI that cannot be manufactured — a deterministic test and evaluation authority</p>
               <div className="aetra-motto">No evidence, no claim.</div>
-
-              <div className="aetra-block">
-                <h3>What it is</h3>
-                <p>AETRA is an independent authority that decides whether an AI system has earned the trust claimed for it. It is not a model or a dashboard — it is a <strong>deterministic evaluation engine</strong>. It turns an AI system's behavior into sealed evidence and issues verdicts that anyone can check.</p>
-              </div>
-
-              <div className="aetra-block">
-                <h3>What it does</h3>
-                <ul className="aetra-list">
-                  <li><strong>Claims are fixed before testing.</strong> Each claim — accuracy, robustness under attack, calibration, drift, timing or explanation quality — is registered with its bounds before any data is examined.</li>
-                  <li><strong>One of three verdicts per claim.</strong> Admitted if the evidence supports it, Refuted if it contradicts it, Open if there is not enough evidence. AETRA never admits a claim it cannot support.</li>
-                  <li><strong>It finds the breaking point.</strong> AETRA reports where a system can be trusted and exactly where it fails.</li>
-                  <li><strong>Anyone can verify the results.</strong> Every decision is cryptographically sealed and can be re-derived by a separate verifier without trusting AETRA, CNS or the vendor.</li>
-                  <li><strong>It runs fully offline.</strong> The same inputs give the same sealed results on any machine, with or without a network.</li>
-                </ul>
-              </div>
-
-              <div className="aetra-block">
-                <h3>What problems it solves</h3>
-                <ul className="aetra-list">
-                  <li><strong>Claims nobody can check.</strong> Vendor-reported accuracy and robustness become claims that stand or fall on verifiable evidence.</li>
-                  <li><strong>Retrying until the numbers look good.</strong> Every evaluation attempt is recorded and sealed, so none can be hidden.</li>
-                  <li><strong>Averages that hide blind spots.</strong> AETRA certifies where a system works and shows where it breaks.</li>
-                  <li><strong>Evidence that can be quietly changed.</strong> Altered logs, swapped datasets or re-labeled results are detected.</li>
-                  <li><strong>Dependence on the cloud.</strong> Results are reproducible and auditable entirely offline.</li>
-                </ul>
-              </div>
-
-              <div className="aetra-block">
-                <h3>Why AETRA is necessary</h3>
-                <p>AI is moving into decisions where a mistake costs lives, missions or critical infrastructure: sensor fusion, navigation integrity, spoofing detection and autonomous agents. Today, trust in these systems rests mostly on the vendor's own word and on benchmarks that cannot be reproduced. Before an autonomous system is fielded, someone must answer with proof: does it do what is claimed, under real conditions, and where does it break? AETRA answers that question deterministically, independently and with evidence that survives scrutiny.</p>
-              </div>
-
-              <div className="aetra-closer">
-                AETRA determines, with proof, whether an AI system does what is claimed — and exactly where it breaks.
-              </div>
-
-              <div className="aetra-patent">
-                Causal Nexus Systems LLC · Orlando, FL · Patent pending (U.S. Provisional #64/169,631)
-              </div>
+              <ul className="axiom-fit nin-stack">
+                {["Deterministic core", "Exact fixed point", "Lean 4", "Commit-reveal", "Runs offline", "Pre-registered on Bitcoin"].map(s => <li key={s}>{s}</li>)}
+              </ul>
+              <AetraPanel />
             </div>
 
             {/* RIGHT — video */}
@@ -2161,6 +2162,127 @@ const NINURTA_PREPRINTS: { id: string; title: string; doi: string; pdf: string }
   { id: "NINURTA-PUB-0002 · v1 · Dec 2026", title: "Where Must a Rollback-Resistant Agent Gate Write? Path Policies, Epoch-Scoped Witnesses, and Their Limits", doi: "10.5281/zenodo.24984536", pdf: "/ninurta/preprints/NINURTA-PUB-0002-v1_Rollback_Resistant_Gate.pdf" },
   { id: "NINURTA-PUB-0003 · v1 · Dec 2026", title: "Containing a Compromised Agent with a Hardware-Witnessed Effect Gate: A Pre-Registered Evaluation with Scripted, White-Box and Live Adversaries", doi: "10.5281/zenodo.24985178", pdf: "/ninurta/preprints/NINURTA-PUB-0003-v1_Compromised_Agent_Evaluation.pdf" },
 ];
+
+const AETRA_AREAS: [string, string][] = [
+  ["Test and evaluation of AI-enabled radar and sensors", "Trackers, classifiers and fusion scored on a test range against time-space-position information or instrumentation radar that is itself a measurement: each verdict holds for every truth the reference allows, with the margin it tolerates."],
+  ["Defense acquisition and fielding decisions", "Acceptance, non-regression between versions and clearance for an operating regime, decided by certificates a program office or an independent tester can re-derive, not by vendor-reported numbers."],
+  ["Autonomous systems and AI agents", "Before a system is fielded: does it do what is claimed, in which conditions, and where does it break? Every attempt counts, so a result cannot be retried until it passes."],
+  ["Aerospace and safety-critical certification support", "Evidence packages with pre-registered claims, sealed data and three-valued verdicts that survive audit, reproducible bit for bit offline."],
+  ["Regulated AI: healthcare, finance, public sector", "Accuracy, calibration, drift and robustness claims decided on committed labels and sealed evidence, with tampering, retries and question-shopping detectable by construction."],
+  ["Model release, benchmarks and monitoring in operation", "Leaderboards and holdouts that resist adaptive overfitting, and drift detectors that stay valid when the reference itself is uncertain."],
+];
+
+const AETRA_PREPRINTS: { id: string; title: string; doi: string; pdf: string; note: string }[] = [
+  { id: "AETRA-PUB-0001 · v2 · Dec 2026", title: "Pre-Registered, Budget-Certified Verdicts for the Test and Evaluation of AI Systems, Including When the Reference Truth Is Itself Uncertain", doi: "10.5281/zenodo.24962068", pdf: "/aetra/preprints/AETRA-PUB-0001-v2_Budget_Certified_Verdicts.pdf", note: "Version 2 adds verdicts under uncertain reference truth, sequential certificates, the guardian and the sealed trial. Version 1: DOI 10.5281/zenodo.24384616." },
+];
+
+function AetraPanel() {
+  const [tab, setTab] = useState<"description" | "areas" | "preprints" | "pilots">("description");
+  const tabs: [typeof tab, string][] = [["description", "Description"], ["areas", "Areas"], ["preprints", "Preprints"], ["pilots", "Pilots & Licensing"]];
+  return (
+    <div>
+      <div className="nin-tabs" role="tablist">
+        {tabs.map(([k, label]) => (
+          <button key={k} role="tab" aria-selected={tab === k} className={`nin-tab${tab === k ? " on" : ""}`} onClick={() => setTab(k)}>{label}</button>
+        ))}
+      </div>
+
+      {tab === "description" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <h3>The problem</h3>
+            <p>A verdict on an AI system — &ldquo;error rate at most 10% above 5 dB&rdquo; — is usually a point estimate compared with a threshold, and it can be manufactured: by re-running the evaluation until it passes, re-reading the test after every batch, tuning the question after seeing the data, or letting the system see the labels it is scored against. On a test range there is a quieter failure: the &ldquo;truth&rdquo; is itself a measurement with its own error, and a verdict that flips within that error says nothing about the system under test.</p>
+          </div>
+          <div className="axiom-block">
+            <h3>What AETRA guarantees</h3>
+            <ul className="nin-list">
+              <li><strong>Every attempt is counted.</strong> Re-runs and re-reads are a declared budget built into each margin; the constant is certified in exact integer arithmetic before any data, and an under-declared policy is refused.</li>
+              <li><strong>The question is fixed first.</strong> Claims are registered before the data; labels are committed before the system under test commits its outputs.</li>
+              <li><strong>Three verdicts, never a guess.</strong> Admitted, Refuted or Open — plus the certified operating envelope and the break point.</li>
+              <li><strong>Valid when the truth is uncertain.</strong> Pass, Fail or Ambiguous for every truth the reference allows, with a verdict radius; regression and drift certificates and a guardian against developer adaptation that hold for every admissible truth; all composed into one certificate under one seal.</li>
+            </ul>
+          </div>
+          <div className="axiom-block">
+            <h3>Built and proven</h3>
+            <ul className="nin-list">
+              <li><strong>Deterministic evaluator</strong> — exact fixed-point arithmetic: the same certificate in any order, on any machine, with or without a network.</li>
+              <li><strong>Lean 4</strong> — 172 machine-checked theorems on the mathematical models, with negative controls and sabotaged copies that must fail.</li>
+              <li><strong>Independent re-derivation</strong> — a second implementation in another language, sharing no code, re-derived every decision and digest.</li>
+              <li><strong>Cases nobody could choose</strong> — the adversarial campaign was drawn from a Bitcoin block fixed only after its commitment was timestamped.</li>
+            </ul>
+          </div>
+          <div className="nin-stats">
+            <div className="nin-stat ok"><div className="nin-stat-num">0 / 72</div><div className="nin-stat-label">verdicts contrary to the declared truth across eight evaluation modes</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">0 / 12,000</div><div className="nin-stat-label">unsound verdicts under uncertain truth, checked against brute-force oracles</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">+0.294 → +0.035</div><div className="nin-stat-label">accuracy inflation from adaptive holdout reuse, without and with the guardian</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">10 / 10</div><div className="nin-stat-label">pre-registered criteria held in the Bitcoin-seeded campaign; same data seal online and offline</div></div>
+          </div>
+          <div className="axiom-closer">U.S. provisional patent applications 64/169,631 and 64/214,415.</div>
+          <p className="nin-note">Figures from the published preprint (Preprints tab), which also reports what did not decide: the assumption-free regression tier decided none of the 20 campaign instances.</p>
+        </div>
+      )}
+
+      {tab === "areas" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <p>Wherever a decision to accept, field or keep an AI system rests on a test result that someone could have retried, tuned or scored against an imperfect reference.</p>
+          </div>
+          <div>
+            {AETRA_AREAS.map(([t, d], i) => (
+              <div key={t} className="nin-area">
+                <div className="nin-area-n">{String(i + 1).padStart(2, "0")}</div>
+                <div><div className="nin-area-t">{t}</div><div className="nin-area-d">{d}</div></div>
+              </div>
+            ))}
+          </div>
+          <p className="nin-note">AETRA is a research-stage module. These areas describe where the method applies, not certified deployments.</p>
+        </div>
+      )}
+
+      {tab === "preprints" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <p>Open access on Zenodo. A preprint, not peer reviewed; it states which steps extend known tools and reports its own limits.</p>
+          </div>
+          <div className="nin-pp">
+            {AETRA_PREPRINTS.map(p => (
+              <div key={p.doi} className="axiom-proof">
+                <div className="axiom-proof-head">{p.id}</div>
+                <p>{p.title}</p>
+                <div className="nin-pp-links">
+                  <a href={p.pdf} target="_blank" rel="noopener noreferrer">PDF ↗</a>
+                  <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer">DOI {p.doi} ↗</a>
+                </div>
+                <p className="nin-note">{p.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {tab === "pilots" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <p>AETRA is available for evaluation under a pilot program and for licensing. A pilot runs AETRA on your own AI system, data and claims, in your environment, with the same discipline as our published work: pre-registered claims, controls that must fail, and sealed evidence you keep.</p>
+          </div>
+          <div className="axiom-block">
+            <h3>What a pilot requires</h3>
+            <ul className="nin-list">
+              <li><strong>Defined claims.</strong> The metrics, bounds and operating conditions to certify — accuracy, calibration, drift, robustness, timing or tracking error.</li>
+              <li><strong>A data source and a reference.</strong> Who labels the data, and the declared error of the reference truth when it is a measurement.</li>
+              <li><strong>An environment you control.</strong> On-premises or air-gapped; AETRA runs fully offline with no dependency on our infrastructure.</li>
+              <li><strong>A pre-registered pilot plan and a mutual NDA.</strong> Budgets, criteria and duration are fixed and timestamped before the pilot begins.</li>
+            </ul>
+          </div>
+          <div className="axiom-closer nin-contact">
+            Pilots and licensing: <a href="mailto:admin@causalnexussystems.com">admin@causalnexussystems.com</a> · <a href="mailto:anthonymoreno@causalnexussystems.com">anthonymoreno@causalnexussystems.com</a>
+          </div>
+          <p className="nin-note">AETRA is a research-stage module covered by U.S. provisional patent applications 64/169,631 and 64/214,415. Pilot terms are agreed case by case.</p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 const UCAE_AREAS: [string, string][] = [
   ["Autonomous aerospace", "Uncrewed aircraft and drone fleets, including AI agents that command them: a navigation or mission decision is admitted only if more sensor families would have to lie than the declared fault budget."],
