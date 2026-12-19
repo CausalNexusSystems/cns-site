@@ -12,9 +12,58 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE = "https://www.causalnexussystems.com";
+const TITLE = "Causal Nexus Systems — Deterministic, machine-checked AI assurance";
+const DESCRIPTION =
+  "Deterministic kernels in Rust, proved in Lean 4 on the code itself, run on silicon, with every claim sealed and published. NINURTA, UCAE and AETRA.";
+
 export const metadata: Metadata = {
-  title: "Causal Nexus Systems LLC",
-  description: "CNS Protecting Systems Where Failure Is Not An Option.",
+  metadataBase: new URL(SITE),
+  title: { default: TITLE, template: "%s · Causal Nexus Systems" },
+  description: DESCRIPTION,
+  applicationName: "Causal Nexus Systems",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: SITE,
+    siteName: "Causal Nexus Systems",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Causal Nexus Systems" }],
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og.jpg"],
+  },
+  robots: { index: true, follow: true },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": SITE + "/#org",
+      name: "Causal Nexus Systems LLC",
+      alternateName: "CNS",
+      url: SITE,
+      logo: SITE + "/icon.png",
+      founder: { "@type": "Person", name: "Anthony Moreno" },
+      address: { "@type": "PostalAddress", addressLocality: "Orlando", addressRegion: "FL", addressCountry: "US" },
+      sameAs: ["https://www.linkedin.com/in/causalnexus1/"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": SITE + "/#website",
+      name: "Causal Nexus Systems",
+      alternateName: "CNS",
+      url: SITE,
+      publisher: { "@id": SITE + "/#org" },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -27,6 +76,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
       </body>
     </html>

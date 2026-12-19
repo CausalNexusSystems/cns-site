@@ -1003,6 +1003,7 @@ function GlobalStyles() {
         max-width: 680px; margin: 0 auto;
       }
       /* Hero video — same max-width as content sections (1280px) */
+      .hero-omega-video.hv-wait { height: 0; margin: 0; overflow: hidden; }
       .hero-omega-video {
         max-width: 1280px;
         margin: 24px auto 0;
@@ -1627,6 +1628,17 @@ export default function Home() {
     return () => io.disconnect();
   }, []);
 
+  // Hero video: shown only once it actually loads (no empty frame if the file is missing)
+  useEffect(() => {
+    const w = document.querySelector(".hero-omega-video") as HTMLElement | null;
+    const v = w?.querySelector("video") as HTMLVideoElement | null;
+    if (!w || !v) return;
+    const show = () => w.classList.remove("hv-wait");
+    if (v.readyState >= 1) { show(); return; }
+    v.addEventListener("loadedmetadata", show);
+    return () => v.removeEventListener("loadedmetadata", show);
+  }, []);
+
   return (
     <main className="min-h-screen text-white">
       <GlobalStyles />
@@ -1638,7 +1650,7 @@ export default function Home() {
           <div className="flex-shrink-0 leading-tight">
             <div style={{ fontSize: "clamp(13px,3vw,18px)", fontWeight: 600, letterSpacing: "0.03em", color: "white" }}>Causal Nexus Systems</div>
             <div className="hidden sm:block" style={{ fontSize: 10, color: "rgba(255,255,255,0.45)", marginTop: 2 }}>
-              Public Causal Observability • Sealed Outputs
+              Deterministic kernels • Machine-checked • Sealed evidence
             </div>
           </div>
           <TopNav />
@@ -1667,7 +1679,7 @@ export default function Home() {
         {/* Parallax wrapper — content moves slower than scroll */}
         <div className="parallax-slow">
           <div className="sectionTitle" style={{ marginBottom: 16 }}>
-            {"CAUSAL OBSERVABILITY LIVE SYSTEMS".split(" ").map((w, i) => (
+            {"PROVEN ON THE CODE · RUN ON SILICON".split(" ").map((w, i) => (
               <span key={i} className="hero-word" style={{ marginRight: "0.35em" }}>{w}</span>
             ))}
           </div>
@@ -1679,14 +1691,14 @@ export default function Home() {
           </h1>
 
           <p className="hero-sub-reveal hero-subtitle-new">
-            Causal Nexus Systems (CNS) is a Next Generation Causal Intelligence ecosystem that integrates deterministic models, multilayer telemetry analysis, and cryptographic integrity tools.
+            Causal Nexus Systems builds deterministic kernels in Rust, proves them in Lean 4 on the code itself, runs them on silicon, and seals every claim — then publishes the evidence so anyone can check it.
           </p>
         </div>
 
         {/* Hero video — full width */}
-        <div className="hero-omega-video sc-reveal">
+        <div className="hero-omega-video sc-reveal hv-wait">
           <video
-            src="/brand/VIDEO_OMEGA_V3.mp4"
+            src="/brand/cns_hero.mp4"
             autoPlay
             loop
             muted
@@ -1701,19 +1713,19 @@ export default function Home() {
       ══════════════════════════════════════════════ */}
       <div className="cred-strip">
         <div className="cred-inner">
-          <div className="cred-item hi"><span data-count="3">3</span> Active Modules</div>
+          <div className="cred-item hi"><span data-count="3">3</span>&nbsp;Modules published</div>
           <div className="cred-sep" />
-          <div className="cred-item hi">Telemetry Domains</div>
+          <div className="cred-item hi">Lean 4 on the code</div>
           <div className="cred-sep" />
-          <div className="cred-item gold">Offline Run</div>
+          <div className="cred-item gold">Cortex-M7 silicon</div>
           <div className="cred-sep" />
-          <div className="cred-item gold">SHA-256 + Merkle</div>
+          <div className="cred-item gold">Pre-registered on Bitcoin</div>
           <div className="cred-sep" />
-          <div className="cred-item cred-hide">Deterministic</div>
+          <div className="cred-item cred-hide">Runs offline</div>
           <div className="cred-sep cred-hide" />
-          <div className="cred-item gold cred-hide">NDA-First Access</div>
+          <div className="cred-item gold cred-hide">SHA-256 + Merkle</div>
           <div className="cred-sep cred-hide" />
-          <div className="cred-item cred-hide">Validation <span style={{ color: "#00a85e", marginLeft: 4 }}>PASS</span></div>
+          <div className="cred-item cred-hide"><span data-count="8">8</span>&nbsp;U.S. patent filings</div>
         </div>
       </div>
 
@@ -1964,7 +1976,7 @@ export default function Home() {
             Three paths to sovereign<br />causal governance.
           </h2>
           <p className="sc-left copy-inj" style={{ maxWidth: 640, marginBottom: 52, transitionDelay: "0.44s" }}>
-            CNS is not positioned as public SaaS. Access is NDA-first, scoped per domain, deployment boundary, and evidence disclosure level.
+            CNS is not positioned as public SaaS. Evidence is public; source stays under NDA. Access is scoped per domain, deployment boundary, and evidence disclosure level.
           </p>
 
           <div className="lic-grid">
@@ -2008,8 +2020,8 @@ export default function Home() {
 
           <div className="sc-reveal lic-nda" style={{ transitionDelay: "1.1s" }}>
             <div>
-              <strong>All technical access is NDA-first.</strong>
-              <p>No public source exposure. Public outputs show results, evidence boundaries, hashes, and review paths without exposing protected kernel logic.</p>
+              <strong>Evidence is public. Source is NDA-first.</strong>
+              <p>Preprints and evidence anyone can re-check are published openly. Source code and protected kernel logic are shared only under NDA, scoped per engagement.</p>
             </div>
             <button className="btnPrimary" onClick={() => scrollToId("contact")} style={{ whiteSpace: "nowrap" }}>
               Request Access →
@@ -2032,7 +2044,7 @@ export default function Home() {
           </p>
 
           <div className="contact-warning">
-            No source access · No kernel exposure · No reverse engineering permitted
+            Public evidence · Source under NDA · No reverse engineering permitted
           </div>
 
           <a className="contact-email-link" href="mailto:admin@causalnexussystems.com">
