@@ -402,7 +402,7 @@ function GlobalStyles() {
         max-width: 1280px; margin: 0 auto;
         padding: 48px 48px 32px;
         display: grid;
-        grid-template-columns: 1.4fr repeat(3, 1fr);
+        grid-template-columns: 1.4fr repeat(4, 1fr);
         gap: 40px;
       }
       .footer-brand-name {
@@ -1581,7 +1581,7 @@ export default function Home() {
           <div className="flex-shrink-0 leading-tight">
             <div style={{ fontSize: "clamp(13px,3vw,18px)", fontWeight: 600, letterSpacing: "0.03em", color: "white" }}>Causal Nexus Systems</div>
             <div className="hidden sm:block" style={{ fontSize: 10, color: "rgba(255,255,255,0.45)", marginTop: 2 }}>
-              Public Causal Observability • Sealed Outputs • USPTO PPA #63/896,666
+              Public Causal Observability • Sealed Outputs
             </div>
           </div>
           <TopNav />
@@ -1644,8 +1644,6 @@ export default function Home() {
       ══════════════════════════════════════════════ */}
       <div className="cred-strip">
         <div className="cred-inner">
-          <div className="cred-item hi"><span className="cred-dot" />USPTO PPA #63/896,666</div>
-          <div className="cred-sep" />
           <div className="cred-item hi"><span data-count="3">3</span> Active Modules</div>
           <div className="cred-sep" />
           <div className="cred-item hi">Telemetry Domains</div>
@@ -2032,7 +2030,12 @@ export default function Home() {
             </div>
             <div>
               <div className="contact-entity-label">Patents</div>
-              <div className="contact-entity-value">#63/896,666 · #64/043,866 · #64/067,492</div>
+              <div className="contact-entity-value" style={{ fontSize: 12, lineHeight: 1.6 }}>
+                #64/043,866 · #64/067,492<br />
+                AETRA · #64/169,631 · #64/214,415<br />
+                UCAE · #64/183,470 · #64/213,817<br />
+                NINURTA · #64/202,894 · #64/213,629
+              </div>
             </div>
             <div>
               <div className="contact-entity-label">Founder</div>
@@ -2073,7 +2076,16 @@ export default function Home() {
                 <button className="footer-link" onClick={() => scrollToId("ucae")}>UCAE</button>
                 <button className="footer-link" onClick={() => scrollToId("aetra")}>AETRA</button>
                 <button className="footer-link" onClick={() => scrollToId("laboratory")}>Laboratory · ARCHÉ</button>
-                <button className="footer-link" onClick={() => scrollToId("services")}>Services</button>
+              </div>
+            </div>
+
+            {/* Services nav */}
+            <div>
+              <div className="footer-col-title">Services</div>
+              <div className="footer-links">
+                {["AI System Review", "Quarterly Assurance", "Proof on the Code"].map(label => (
+                  <button key={label} className="footer-link" onClick={() => scrollToId("services")}>{label}</button>
+                ))}
               </div>
             </div>
 
@@ -2102,9 +2114,10 @@ export default function Home() {
               <div className="footer-col-title">IP Protection</div>
               <div className="footer-links">
                 <span className="footer-link" style={{ cursor: "default", color: "rgba(255,255,255,0.4)" }}>USPTO PPA</span>
-                <span className="footer-link" style={{ cursor: "default" }}>#63/896,666</span>
-                <span className="footer-link" style={{ cursor: "default" }}>#64/043,866</span>
-                <span className="footer-link" style={{ cursor: "default" }}>#64/067,492</span>
+                <span className="footer-link" style={{ cursor: "default" }}>#64/043,866 · #64/067,492</span>
+                <span className="footer-link" style={{ cursor: "default" }}>AETRA · #64/169,631 · #64/214,415</span>
+                <span className="footer-link" style={{ cursor: "default" }}>UCAE · #64/183,470 · #64/213,817</span>
+                <span className="footer-link" style={{ cursor: "default" }}>NINURTA · #64/202,894 · #64/213,629</span>
                 <span className="footer-link" style={{ cursor: "default", color: "rgba(255,255,255,0.4)", marginTop: 4 }}>Utility deadline May 2027</span>
               </div>
             </div>
