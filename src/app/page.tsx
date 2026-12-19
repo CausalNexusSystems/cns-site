@@ -1777,7 +1777,8 @@ function GlobalStyles() {
       .nin-pp-links { display: flex; flex-wrap: wrap; gap: 14px; }
       .nin-pp-links a { font-size: 12px; font-weight: 600; color: #4fd2ff; text-decoration: none; }
       .nin-pp-links a:hover { text-decoration: underline; }
-      @media (max-width: 560px) { .nin-stats { grid-template-columns: 1fr; } }
+      #ninurta .axiom-desc { min-width: 0; }
+      @media (max-width: 560px) { .nin-stats { grid-template-columns: 1fr; } .nin-tabs { flex-wrap: wrap; } .nin-tab { padding: 10px 10px; } }
     `}</style>
   );
 }
@@ -2811,8 +2812,8 @@ const NINURTA_PREPRINTS: { id: string; title: string; doi: string; pdf: string }
 ];
 
 function NinurtaPanel() {
-  const [tab, setTab] = useState<"description" | "areas" | "preprints">("description");
-  const tabs: [typeof tab, string][] = [["description", "Description"], ["areas", "Areas"], ["preprints", "Preprints"]];
+  const [tab, setTab] = useState<"description" | "areas" | "preprints" | "pilots">("description");
+  const tabs: [typeof tab, string][] = [["description", "Description"], ["areas", "Areas"], ["preprints", "Preprints"], ["pilots", "Pilots & Licensing"]];
   return (
     <div>
       <div className="nin-tabs" role="tablist">
@@ -2889,6 +2890,35 @@ function NinurtaPanel() {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {tab === "pilots" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <p>NINURTA is available for evaluation under a pilot program and for licensing. A pilot runs NINURTA against your own agents, tools and policies, in your environment, with the same discipline as our published work: a pre-registered plan, controls that must fail, and sealed evidence you keep.</p>
+          </div>
+          <div className="axiom-block">
+            <h3>What a pilot requires</h3>
+            <ul className="nin-list">
+              <li><strong>A defined use case.</strong> The agents and tools in scope, and the effects that must be controlled — payments, record changes, operator commands, credential use.</li>
+              <li><strong>Your policies.</strong> Who may approve what, spending and rate limits, revocation rules. We translate them into NINURTA path policies and verify them before the pilot starts.</li>
+              <li><strong>An environment you control.</strong> On-premises, private cloud or air-gapped; no dependency on our infrastructure. NINURTA runs on a dedicated Arm Cortex-M7 board or on hardware agreed in the pilot plan.</li>
+              <li><strong>A pre-registered pilot plan.</strong> Success criteria, attack scenarios and duration are fixed and timestamped before the pilot begins.</li>
+              <li><strong>A mutual NDA.</strong> Required for any material beyond the public preprints.</li>
+            </ul>
+          </div>
+          <div className="axiom-block">
+            <h3>What you receive</h3>
+            <ul className="nin-list">
+              <li><strong>A sealed evidence report</strong> — decisions, blocked attacks, latency and utility cost, including what did not work.</li>
+              <li><strong>A technical briefing</strong> with our engineering team, and a path to an evaluation, OEM or commercial license.</li>
+            </ul>
+          </div>
+          <div className="axiom-closer">
+            Pilots and licensing: <a href="mailto:admin@causalnexussystems.com" style={{ color: "#4fd2ff" }}>admin@causalnexussystems.com</a> · <a href="mailto:anthonymoreno@causalnexussystems.com" style={{ color: "#4fd2ff" }}>anthonymoreno@causalnexussystems.com</a>
+          </div>
+          <p className="nin-note">NINURTA is a research-stage module covered by U.S. provisional patent applications 64/202,894 and 64/213,629. Pilot terms are agreed case by case.</p>
         </div>
       )}
     </div>
