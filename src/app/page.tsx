@@ -1881,7 +1881,7 @@ export default function Home() {
       <SectionSep delay={0.6} />
 
       {/* ══════════════════════════════════════════════════════
-          LABORATORY — ARCHÉ (image left, frameless; content coming soon)
+          LABORATORY — ARCHÉ (image left, frameless; ADZ preprints on aiXiv)
       ══════════════════════════════════════════════════════ */}
       <section id="laboratory" className="cratos-section">
         <div className="cratos-inner">
@@ -1895,7 +1895,18 @@ export default function Home() {
               <div className="cratos-eyebrow">CNS LABORATORY</div>
               <h2 className="cratos-title">ARCHÉ</h2>
               <div className="axiom-block">
-                <p style={{ color: "rgba(255,255,255,0.5)" }}>Description and materials — coming soon.</p>
+                <p style={{ color: "rgba(255,255,255,0.7)" }}>
+                  Preprints on the Andreadakis&ndash;Dallas&ndash;Zanardi (ADZ) long-time scrambling conjecture.
+                </p>
+                <p style={{ marginTop: 14 }}>
+                  <a href="https://aixiv.online/problems/andreadakis-dallas-zanardi-long-time-scrambling-conjecture"
+                    target="_blank" rel="noreferrer" style={{ color: "#38bdf8", textDecoration: "none", fontWeight: 600 }}>
+                    View the ADZ preprints on aiXiv &#8599;
+                  </a>
+                </p>
+                <p style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.85em", marginTop: 10 }}>
+                  Preprints, not yet peer-reviewed.
+                </p>
               </div>
             </div>
           </div>
