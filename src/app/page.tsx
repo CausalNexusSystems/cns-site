@@ -1266,6 +1266,19 @@ function GlobalStyles() {
       /* ARCHÉ: acento marfil-dorado de su imagen; imagen a la izquierda, sin marco */
       #laboratory .cratos-desc { min-width: 0; }
       #laboratory .cratos-eyebrow { color: #cdb98e; }
+      #laboratory .axiom-block h3,
+      #laboratory .axiom-block strong,
+      #laboratory .axiom-proof-head,
+      #laboratory .nin-area-n,
+      #laboratory .nin-pp-links a,
+      #laboratory .nin-stat.ok .nin-stat-num { color: #cdb98e; }
+      #laboratory .nin-tab.on { color: #cdb98e; border-color: #cdb98e; }
+      #laboratory .nin-list li::before { background: #cdb98e; }
+      #laboratory .nin-list li strong { color: white; }
+      #laboratory .axiom-fit li { background: rgba(205,185,142,0.08); border-color: rgba(205,185,142,0.32); }
+      #laboratory .axiom-proof { background: rgba(205,185,142,0.05); border-color: rgba(205,185,142,0.28); }
+      #laboratory .axiom-proof:hover { background: rgba(205,185,142,0.09); border-color: rgba(205,185,142,0.55); }
+      #laboratory .axiom-closer { background: rgba(205,185,142,0.06); border-color: rgba(205,185,142,0.25); border-left-color: #cdb98e; }
       #laboratory .cratos-img { border: 0; box-shadow: none; border-radius: 0; background: transparent; overflow: visible; }
       #laboratory .cratos-img video {
         mix-blend-mode: screen;
@@ -1902,7 +1915,7 @@ export default function Home() {
       <SectionSep delay={0.6} />
 
       {/* ══════════════════════════════════════════════════════
-          LABORATORY — ARCHÉ (image left, frameless; ADZ preprints on aiXiv)
+          LABORATORY — ARCHÉ (Description / Areas / Preprints & Evidence; no pilots)
       ══════════════════════════════════════════════════════ */}
       <section id="laboratory" className="cratos-section">
         <div className="cratos-inner">
@@ -1915,20 +1928,11 @@ export default function Home() {
             <div className="sc-right cratos-desc">
               <div className="cratos-eyebrow">CNS LABORATORY</div>
               <h2 className="cratos-title">ARCHÉ</h2>
-              <div className="axiom-block">
-                <p style={{ color: "rgba(255,255,255,0.7)" }}>
-                  Preprints on the Andreadakis&ndash;Dallas&ndash;Zanardi (ADZ) long-time scrambling conjecture.
-                </p>
-                <p style={{ marginTop: 14 }}>
-                  <a href="https://aixiv.online/problems/andreadakis-dallas-zanardi-long-time-scrambling-conjecture"
-                    target="_blank" rel="noreferrer" style={{ color: "#38bdf8", textDecoration: "none", fontWeight: 600 }}>
-                    View the ADZ preprints on aiXiv &#8599;
-                  </a>
-                </p>
-                <p style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.85em", marginTop: 10 }}>
-                  Preprints, not yet peer-reviewed.
-                </p>
-              </div>
+              <p className="cratos-lead">The research laboratory of Causal Nexus Systems — open problems, proved, machine-checked and sealed</p>
+              <ul className="axiom-fit nin-stack">
+                {["Lean 4", "Mathlib", "Axiom audit", "Exact certificates", "Open access", "Sealed evidence"].map(s => <li key={s}>{s}</li>)}
+              </ul>
+              <ArchePanel />
             </div>
           </div>
         </div>
@@ -2291,6 +2295,107 @@ const NINURTA_PREPRINTS: { id: string; title: string; doi: string; pdf: string }
   { id: "NINURTA-PUB-0002 · v1 · Dec 2026", title: "Where Must a Rollback-Resistant Agent Gate Write? Path Policies, Epoch-Scoped Witnesses, and Their Limits", doi: "10.5281/zenodo.24984536", pdf: "/ninurta/preprints/NINURTA-PUB-0002-v1_Rollback_Resistant_Gate.pdf" },
   { id: "NINURTA-PUB-0003 · v1 · Dec 2026", title: "Containing a Compromised Agent with a Hardware-Witnessed Effect Gate: A Pre-Registered Evaluation with Scripted, White-Box and Live Adversaries", doi: "10.5281/zenodo.24985178", pdf: "/ninurta/preprints/NINURTA-PUB-0003-v1_Compromised_Agent_Evaluation.pdf" },
 ];
+
+const ARCHE_AREAS: [string, string][] = [
+  ["Quantum information and scrambling", "Algebraic out-of-time-order correlators, long-time scrambling and the choice of subsystems: the setting of the first result, the Andreadakis–Dallas–Zanardi conjecture."],
+  ["Machine-checked mathematics", "Proofs formalized in Lean 4 with Mathlib and checked by the kernel, with an axiom audit of every theorem and the unformalized steps written down."],
+  ["Exact certificates", "Steps that usually rest on floating point or computer search replaced by exact certificates — for example polynomial positivity certificates checked by the proof assistant."],
+  ["Evidence and reproducibility", "Every record with its code, build logs and SHA-256 checksums, timestamped before publication, so anyone can rebuild and check it."],
+  ["Mathematical foundations for CNS", "The laboratory holds the mathematics behind CNS to the same standard as its critical-systems modules: pre-registered claims, controls that must fail, proofs and sealed evidence."],
+];
+
+const ARCHE_RECORDS: { id: string; title: string; doi: string; note: string }[] = [
+  { id: "Preprint 1 · Sep 2026", title: "The Andreadakis–Dallas–Zanardi long-time scrambling conjecture holds for all collinear algebras", doi: "10.5281/zenodo.23044570", note: "Reduction to a per-eigenvector inequality; collinear case with its minimizers." },
+  { id: "Preprint 2 · Sep 2026", title: "The Andreadakis–Dallas–Zanardi conjecture for algebras of bounded ratio spread", doi: "10.5281/zenodo.23066195", note: "Algebras whose sector ratios lie within a factor of about 4.2 of each other." },
+  { id: "Preprint 3 · Sep 2026", title: "The Andreadakis–Dallas–Zanardi long-time scrambling conjecture holds for every algebra", doi: "10.5281/zenodo.23070018", note: "The general case." },
+  { id: "Lean 4 · v1 · Dec 2026", title: "A machine-checked proof in Lean 4 of the per-eigenvector inequality behind the Andreadakis–Dallas–Zanardi conjecture for every algebra", doi: "10.5281/zenodo.25109996", note: "The key inequality, checked by the Lean kernel." },
+  { id: "Lean 4 · v2 · Dec 2026", title: "A machine-checked proof in Lean 4 of the Andreadakis–Dallas–Zanardi conjecture for every algebra, from the closed-form algebra OTOC", doi: "10.5281/zenodo.25264817", note: "The full chain, from the closed form of the algebra OTOC to the bound." },
+];
+
+function ArchePanel() {
+  const [tab, setTab] = useState<"description" | "areas" | "evidence">("description");
+  const tabs: [typeof tab, string][] = [["description", "Description"], ["areas", "Areas"], ["evidence", "Preprints & Evidence"]];
+  return (
+    <div>
+      <div className="nin-tabs" role="tablist">
+        {tabs.map(([k, label]) => (
+          <button key={k} role="tab" aria-selected={tab === k} className={`nin-tab${tab === k ? " on" : ""}`} onClick={() => setTab(k)}>{label}</button>
+        ))}
+      </div>
+
+      {tab === "description" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <h3>The laboratory</h3>
+            <p>ARCHÉ is where Causal Nexus Systems does its research. It takes open problems in mathematics and physics and applies the same discipline as the CNS critical-systems modules: prove what can be proved, have a machine check it, write down exactly where the proof stops, and seal the evidence before publishing it.</p>
+          </div>
+          <div className="axiom-block">
+            <h3>First result: the ADZ conjecture</h3>
+            <p>In 2024 Andreadakis, Dallas and Zanardi (Phys. Rev. A 109, 052424) conjectured the minimal long-time average of the algebra out-of-time-order correlator, a measure of how much a quantum evolution scrambles a subsystem. ARCHÉ proved it in three preprints — first for collinear algebras, then for bounded ratio spread, then for every algebra — and then formalized the whole argument in Lean 4.</p>
+          </div>
+          <div className="axiom-block">
+            <h3>How it is verified</h3>
+            <ul className="nin-list">
+              <li><strong>Machine-checked.</strong> The final theorem derives the conjecture from the closed form of the algebra OTOC, with the long-time average proved as a limit.</li>
+              <li><strong>Axiom audit.</strong> Every theorem depends only on Lean&rsquo;s three standard axioms; no sorry, no added axioms.</li>
+              <li><strong>Exact certificates.</strong> The step that relied on computer root isolation is replaced by polynomial positivity certificates checked inside Lean.</li>
+              <li><strong>Negative controls.</strong> Altered certificates are rejected by the kernel.</li>
+            </ul>
+          </div>
+          <div className="nin-stats">
+            <div className="nin-stat ok"><div className="nin-stat-num">236</div><div className="nin-stat-label">machine-checked theorems in 18 Lean modules</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">0</div><div className="nin-stat-label">sorry and added axioms — only propext, Classical.choice and Quot.sound</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">5</div><div className="nin-stat-label">exact positivity certificates replacing computer root isolation</div></div>
+            <div className="nin-stat ok"><div className="nin-stat-num">5</div><div className="nin-stat-label">open-access records on Zenodo, each with code, logs and checksums</div></div>
+          </div>
+          <div className="axiom-closer">Declared frontier: the derivation of the closed form from the Haar-average definition and the structure theorem for finite-dimensional *-algebras are taken from the literature and not formalized.</div>
+          <p className="nin-note">Preprints, not yet peer reviewed. AI use is disclosed in each record.</p>
+        </div>
+      )}
+
+      {tab === "areas" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <p>The research lines of the laboratory. Each one is held to the same rule: no evidence, no claim.</p>
+          </div>
+          <div>
+            {ARCHE_AREAS.map(([t, d], i) => (
+              <div key={t} className="nin-area">
+                <div className="nin-area-n">{String(i + 1).padStart(2, "0")}</div>
+                <div><div className="nin-area-t">{t}</div><div className="nin-area-d">{d}</div></div>
+              </div>
+            ))}
+          </div>
+          <p className="nin-note">ARCHÉ is a research program. It publishes results only after they have been proved and checked.</p>
+        </div>
+      )}
+
+      {tab === "evidence" && (
+        <div role="tabpanel">
+          <div className="axiom-block">
+            <p>Open access on Zenodo, in the order they were published. Each record holds the paper, the verification code or Lean project, and SHA-256 checksums of all files.</p>
+          </div>
+          <div className="nin-pp">
+            {ARCHE_RECORDS.map(p => (
+              <div key={p.doi} className="axiom-proof">
+                <div className="axiom-proof-head">{p.id}</div>
+                <p>{p.title}</p>
+                <div className="nin-pp-links">
+                  <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer">DOI {p.doi} ↗</a>
+                </div>
+                <p className="nin-note">{p.note}</p>
+              </div>
+            ))}
+          </div>
+          <div className="axiom-closer">
+            All five records in one place: <a href="https://aixiv.online/abs/2612.06613" target="_blank" rel="noopener noreferrer" style={{ color: "#cdb98e" }}>aiXiv 2612.06613 ↗</a>
+          </div>
+          <p className="nin-note">Preprints, not yet peer reviewed. Conjecture: F. Andreadakis, E. Dallas and P. Zanardi, Phys. Rev. A 109, 052424 (2024).</p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 const AETRA_AREAS: [string, string][] = [
   ["Test and evaluation of AI-enabled radar and sensors", "Trackers, classifiers and fusion scored on a test range against time-space-position information or instrumentation radar that is itself a measurement: each verdict holds for every truth the reference allows, with the margin it tolerates."],
