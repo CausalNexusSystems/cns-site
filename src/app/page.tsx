@@ -1730,7 +1730,7 @@ export default function Home() {
         {/* Hero video — full width */}
         <div className="hero-omega-video sc-reveal hv-wait">
           <video
-            src="/brand/cns_hero.mp4"
+            src="/cns_hero.mp4"
             autoPlay
             loop
             muted
@@ -1973,7 +1973,7 @@ export default function Home() {
               <div className="svc-panel">
                 <div className="svc-ph"><span>Review protocol</span><span>sealed · reproducible</span></div>
                 {[
-                  ["01", "Criteria sealed before testing", "Test plan and pass conditions timestamped on Bitcoin (OpenTimestamps) before any run."],
+                  ["01", "Criteria sealed before testing", "Test plan and pass conditions timestamped and verifiable by third parties (OpenTimestamps on Bitcoin or RFC 3161), with a copy to you before any run."],
                   ["02", "Adversarial testing with negative controls", "Controls that must fail, so a pass means something."],
                   ["03", "Every finding reproducible", "Evidence packaged with a manifest and Merkle root you can re-check."],
                   ["04", "Remediation options per finding", "What failed, under which conditions, and how to close it."],
@@ -2012,18 +2012,22 @@ export default function Home() {
               <div className="svc-top"><span>Formal</span><span className="svc-num">03 / 03</span></div>
               <div className="svc-rule" />
               <h3 className="svc-title">{"Proof on\nthe Code"}</h3>
-              <p className="svc-sub">Machine-checked proofs about the code that actually runs, not about a model of it.</p>
+              <p className="svc-sub">Lean 4 proofs on your Rust code. The report states exactly which code the proofs cover.</p>
               <div className="svc-panel">
-                <div className="svc-ph"><span>Verification chain</span><span>Lean 4 · machine-checked</span></div>
+                <div className="svc-ph"><span>Verification chain</span><span>3 phases · go / no-go</span></div>
                 <div className="svc-pipe">
-                  <div className="svc-box"><b>Rust</b><i>no_std</i></div><div className="svc-arr">&rarr;</div>
+                  <div className="svc-box"><b>Rust</b><i>source</i></div><div className="svc-arr">&rarr;</div>
                   <div className="svc-box"><b>Charon</b><i>extraction</i></div><div className="svc-arr">&rarr;</div>
                   <div className="svc-box"><b>Aeneas</b><i>translation</i></div><div className="svc-arr">&rarr;</div>
-                  <div className="svc-box end"><b>Lean 4</b><i>proof</i></div>
+                  <div className="svc-box end"><b>Lean 4</b><i>theorems</i></div>
                 </div>
-                <div className="svc-row"><div className="svc-k">&#10003;</div><div><div className="svc-t">Zero <span className="svc-mono" style={{ fontWeight: 400 }}>sorry</span></div><div className="svc-d">No unproved steps left in the proof.</div></div></div>
-                <div className="svc-row"><div className="svc-k">&#10003;</div><div><div className="svc-t">Standard axioms only</div><div className="svc-d svc-mono">propext · Classical.choice · Quot.sound</div></div></div>
-                <div className="svc-row"><div className="svc-k">&#10003;</div><div><div className="svc-t">Scope stated explicitly</div><div className="svc-d">What is proved, under which assumptions, and what is not.</div></div></div>
+                {[
+                  ["0", "Feasibility", "Which functions translate and compile, reported per function."],
+                  ["1", "Candidate rewrite and equivalence", "For code outside the provable subset. Equivalence tested before any theorem; reported as tested, not proved."],
+                  ["2", "Theorems", "Zero sorry. Axioms audited per theorem against a pre-registered allow\u2011list."],
+                ].map(([k, t, d]) => (
+                  <div className="svc-row" key={k}><div className="svc-k">{k}</div><div><div className="svc-t">{t}</div><div className="svc-d">{d}</div></div></div>
+                ))}
               </div>
             </div>
           </div>
@@ -2031,7 +2035,7 @@ export default function Home() {
           <div className="sc-reveal lic-nda" style={{ transitionDelay: "1.1s", marginTop: 20 }}>
             <div>
               <strong>Every report says what it does not claim.</strong>
-              <p>Signed by a named engineer. No certifications sold, no guarantees implied. Our own modules are published the same way: preprints, and for UCAE a public evidence repository with offline verifiers.</p>
+              <p>Signed by the named CNS evaluator. No certifications sold, no guarantees implied. Our own modules are published the same way: preprints, and for UCAE a public evidence repository with offline verifiers.</p>
               <p style={{ marginTop: 8 }}>How it starts: scoping &rarr; sealed test plan &rarr; testing &rarr; signed report.</p>
             </div>
             <button className="btnPrimary" onClick={() => scrollToId("contact")} style={{ whiteSpace: "nowrap" }}>
