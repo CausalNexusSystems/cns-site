@@ -53,7 +53,12 @@ const jsonLd = {
       logo: SITE + "/icon.png",
       founder: { "@type": "Person", name: "Anthony Moreno" },
       address: { "@type": "PostalAddress", addressLocality: "Orlando", addressRegion: "FL", addressCountry: "US" },
-      sameAs: ["https://www.linkedin.com/in/causalnexus1/"],
+      sameAs: [
+        "https://www.linkedin.com/company/causal-nexus-systems/",
+        "https://www.instagram.com/causalnexussystems/",
+        "https://github.com/CausalNexusSystems",
+        "https://zenodo.org/search?q=%22Causal%20Nexus%20Systems%22&sort=newest",
+      ],
     },
     {
       "@type": "WebSite",

@@ -2085,6 +2085,32 @@ export default function Home() {
                     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
                   </svg>
                 </a>
+                <div style={{ display: "flex", justifyContent: "center", gap: 16, marginTop: 12 }}>
+                  <a href="https://www.linkedin.com/company/causal-nexus-systems/" target="_blank" rel="noreferrer" aria-label="Causal Nexus Systems on LinkedIn" title="LinkedIn"
+                    style={{ color: "rgba(255,255,255,0.7)", display: "inline-flex", transition: "color 180ms ease" }}
+                    onMouseEnter={e => (e.currentTarget.style.color = "#38bdf8")}
+                    onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.7)")}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                  </a>
+                  <a href="https://www.instagram.com/causalnexussystems/" target="_blank" rel="noreferrer" aria-label="Causal Nexus Systems on Instagram" title="Instagram"
+                    style={{ color: "rgba(255,255,255,0.7)", display: "inline-flex", transition: "color 180ms ease" }}
+                    onMouseEnter={e => (e.currentTarget.style.color = "#38bdf8")}
+                    onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.7)")}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+                  </a>
+                  <a href="https://github.com/CausalNexusSystems" target="_blank" rel="noreferrer" aria-label="Causal Nexus Systems on GitHub" title="GitHub"
+                    style={{ color: "rgba(255,255,255,0.7)", display: "inline-flex", transition: "color 180ms ease" }}
+                    onMouseEnter={e => (e.currentTarget.style.color = "#38bdf8")}
+                    onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.7)")}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  </a>
+                  <a href="https://zenodo.org/search?q=%22Causal%20Nexus%20Systems%22&sort=newest" target="_blank" rel="noreferrer" aria-label="Causal Nexus Systems on Zenodo" title="Zenodo"
+                    style={{ color: "rgba(255,255,255,0.7)", display: "inline-flex", transition: "color 180ms ease" }}
+                    onMouseEnter={e => (e.currentTarget.style.color = "#38bdf8")}
+                    onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.7)")}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" rx="5" stroke="currentColor" strokeWidth="2"/><path d="M7 7.5h10L7 16.5h10" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -2137,10 +2163,25 @@ export default function Home() {
                 ].map(([label, id]) => (
                   <button key={label} className="footer-link" onClick={() => scrollToId(id)}>{label}</button>
                 ))}
-                <a href="https://www.linkedin.com/in/causalnexus1/" target="_blank" rel="noreferrer"
+                <a href="https://www.linkedin.com/company/causal-nexus-systems/" target="_blank" rel="noreferrer"
                   className="footer-link" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                   LinkedIn
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/causalnexussystems/" target="_blank" rel="noreferrer"
+                  className="footer-link" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                  Instagram
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                </a>
+                <a href="https://github.com/CausalNexusSystems" target="_blank" rel="noreferrer"
+                  className="footer-link" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                  GitHub
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                </a>
+                <a href="https://zenodo.org/search?q=%22Causal%20Nexus%20Systems%22&sort=newest" target="_blank" rel="noreferrer"
+                  className="footer-link" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                  Zenodo
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 5h14L5 19h14"/></svg>
                 </a>
               </div>
             </div>
