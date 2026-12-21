@@ -317,6 +317,38 @@ function GlobalStyles() {
       .lic-nda strong { display: block; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
       .lic-nda p { font-size: 12px; color: rgba(255,255,255,0.5); }
       @media (max-width: 900px) { .lic-grid { grid-template-columns: 1fr; gap: 12px; } }
+      /* SERVICES cards — same design as the service images (transparent, page background shows through) */
+      .svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+      .svc-card { position: relative; border: 1px solid rgba(255,255,255,0.10); padding: 30px 28px 26px; display: flex; flex-direction: column;
+        background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+        background-size: 28px 28px; }
+      .svc-top { display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(232,237,243,0.5); font-weight: 500; }
+      .svc-num { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.08em; color: #38bdf8; }
+      .svc-rule { height: 2px; width: 44px; background: #38bdf8; margin: 24px 0 14px; }
+      .svc-title { font-size: 34px; line-height: 1.02; font-weight: 700; letter-spacing: -0.025em; color: #f4f7fa; white-space: pre-line; }
+      .svc-sub { margin-top: 14px; font-size: 15px; line-height: 1.45; color: rgba(232,237,243,0.75); min-height: 66px; }
+      .svc-panel { margin-top: 22px; border: 1px solid rgba(255,255,255,0.12); background: rgba(13,18,26,0.55); flex: 1; }
+      .svc-ph { display: flex; justify-content: space-between; gap: 8px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.10);
+        font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(232,237,243,0.5); }
+      .svc-row { display: grid; grid-template-columns: 30px 1fr; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+      .svc-row:last-child { border-bottom: none; }
+      .svc-k { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: #38bdf8; padding-top: 2px; }
+      .svc-t { font-size: 14px; font-weight: 600; color: #eef2f6; }
+      .svc-d { font-size: 12.5px; line-height: 1.4; color: rgba(232,237,243,0.58); margin-top: 3px; }
+      .svc-mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+      .svc-tl { padding: 16px 14px 14px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+      .svc-tl-line { height: 1px; background: rgba(255,255,255,0.18); margin: 8px 18px 0; }
+      .svc-tl-pts { display: grid; grid-template-columns: repeat(4,1fr); margin-top: -7px; text-align: center; }
+      .svc-dot { width: 12px; height: 12px; border: 1.5px solid #38bdf8; background: #070a0f; margin: 0 auto; transform: rotate(45deg); }
+      .svc-q { margin-top: 9px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: #f4f7fa; }
+      .svc-pipe { display: grid; grid-template-columns: 1fr 14px 1fr 14px 1fr 14px 1fr; align-items: center; padding: 14px 12px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+      .svc-box { border: 1px solid rgba(255,255,255,0.18); padding: 8px 2px; text-align: center; }
+      .svc-box b { display: block; font-size: 11.5px; font-weight: 600; color: #f4f7fa; }
+      .svc-box i { display: block; font-style: normal; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 8.5px; color: rgba(232,237,243,0.5); margin-top: 2px; }
+      .svc-box.end { border-color: #38bdf8; }
+      .svc-arr { text-align: center; color: #38bdf8; font-size: 11px; }
+      @media (max-width: 900px) { .svc-grid { grid-template-columns: 1fr; gap: 14px; } .svc-sub { min-height: 0; } }
+
 
       /* ── MOBILE GLOBAL FIXES ── */
       @media (max-width: 768px) {
@@ -1931,43 +1963,72 @@ export default function Home() {
             Reviews run on CNS AETRA; formal proofs follow the method used for CNS UCAE.
           </p>
 
-          <div className="lic-grid">
-            <div className="sc-scale lic-card" style={{ transitionDelay: "0.22s" }}>
-              <div className="lic-eye">Review</div>
-              <div className="lic-title">AI System{"\n"}Review</div>
-              <div className="lic-desc">Your claims about an AI agent or model, tested before your customers, auditors or insurers ask. Including AI-enabled sensors scored against an uncertain reference (TSPI, instrumentation).</div>
-              <ul className="lic-list">
-                {["Pre-registered, sealed test plan", "Adversarial testing with negative controls", "Every finding reproducible", "Remediation options for each finding"].map(item => (
-                  <li key={item}><span>·</span>{item}</li>
+          <div className="svc-grid">
+            {/* 01 — AI System Review */}
+            <div className="sc-scale svc-card" style={{ transitionDelay: "0.22s" }}>
+              <div className="svc-top"><span>Review</span><span className="svc-num">01 / 03</span></div>
+              <div className="svc-rule" />
+              <h3 className="svc-title">{"AI System\nReview"}</h3>
+              <p className="svc-sub">Your claims about an AI agent or model, tested before your customers, auditors or insurers ask.</p>
+              <div className="svc-panel">
+                <div className="svc-ph"><span>Review protocol</span><span>sealed · reproducible</span></div>
+                {[
+                  ["01", "Criteria sealed before testing", "Test plan and pass conditions timestamped on Bitcoin (OpenTimestamps) before any run."],
+                  ["02", "Adversarial testing with negative controls", "Controls that must fail, so a pass means something."],
+                  ["03", "Every finding reproducible", "Evidence packaged with a manifest and Merkle root you can re-check."],
+                  ["04", "Remediation options per finding", "What failed, under which conditions, and how to close it."],
+                ].map(([k, t, d]) => (
+                  <div className="svc-row" key={k}><div className="svc-k">{k}</div><div><div className="svc-t">{t}</div><div className="svc-d">{d}</div></div></div>
                 ))}
-              </ul>
+              </div>
             </div>
 
-            <div className="sc-scale lic-card featured" style={{ transitionDelay: "0.48s" }}>
-              <div className="lic-flag">RECOMMENDED</div>
-              <div className="lic-eye">Continuous</div>
-              <div className="lic-title">Quarterly{"\n"}Assurance</div>
-              <div className="lic-desc">Models, data and threats change. We re-test every quarter and chain each result to the last.</div>
-              <ul className="lic-list">
-                {["Re-review every three months", "Results chained and timestamped", "Regression on every past finding", "One signed report per quarter"].map(item => (
-                  <li key={item}><span>·</span>{item}</li>
+            {/* 02 — Quarterly Assurance */}
+            <div className="sc-scale svc-card" style={{ transitionDelay: "0.48s" }}>
+              <div className="svc-top"><span>Recommended</span><span className="svc-num">02 / 03</span></div>
+              <div className="svc-rule" />
+              <h3 className="svc-title">{"Quarterly\nAssurance"}</h3>
+              <p className="svc-sub">Your AI system re-tested every quarter against the same sealed criteria, with fresh evidence each time.</p>
+              <div className="svc-panel">
+                <div className="svc-ph"><span>Assurance cycle</span><span>4 sealed reviews / year</span></div>
+                <div className="svc-tl">
+                  <div className="svc-tl-line" />
+                  <div className="svc-tl-pts">
+                    {["Q1", "Q2", "Q3", "Q4"].map(q => (<div key={q}><div className="svc-dot" /><div className="svc-q">{q}</div></div>))}
+                  </div>
+                </div>
+                {[
+                  ["01", "Same criteria, sealed once", "Model updates, new data and new attacks are tested against what you agreed to."],
+                  ["02", "Fresh evidence every quarter", "A new manifest and Merkle root for each review."],
+                  ["03", "Change report", "Differences between quarters are measured and reported, not assumed."],
+                ].map(([k, t, d]) => (
+                  <div className="svc-row" key={k}><div className="svc-k">{k}</div><div><div className="svc-t">{t}</div><div className="svc-d">{d}</div></div></div>
                 ))}
-              </ul>
+              </div>
             </div>
 
-            <div className="sc-scale lic-card" style={{ transitionDelay: "0.75s" }}>
-              <div className="lic-eye">Formal</div>
-              <div className="lic-title">Proof on{"\n"}the Code</div>
-              <div className="lic-desc">For safety-critical logic: machine-checked theorems on the code that actually runs. Scope agreed after a feasibility round; code outside the verifiable subset is rewritten as an equivalence-tested candidate.</div>
-              <ul className="lic-list">
-                {["Rust translated to Lean 4", "Zero unproved steps, standard axioms only", "Code mutants that must break each proof", "Bit-exact replay on target hardware"].map(item => (
-                  <li key={item}><span>·</span>{item}</li>
-                ))}
-              </ul>
+            {/* 03 — Proof on the Code */}
+            <div className="sc-scale svc-card" style={{ transitionDelay: "0.75s" }}>
+              <div className="svc-top"><span>Formal</span><span className="svc-num">03 / 03</span></div>
+              <div className="svc-rule" />
+              <h3 className="svc-title">{"Proof on\nthe Code"}</h3>
+              <p className="svc-sub">Machine-checked proofs about the code that actually runs, not about a model of it.</p>
+              <div className="svc-panel">
+                <div className="svc-ph"><span>Verification chain</span><span>Lean 4 · machine-checked</span></div>
+                <div className="svc-pipe">
+                  <div className="svc-box"><b>Rust</b><i>no_std</i></div><div className="svc-arr">&rarr;</div>
+                  <div className="svc-box"><b>Charon</b><i>extraction</i></div><div className="svc-arr">&rarr;</div>
+                  <div className="svc-box"><b>Aeneas</b><i>translation</i></div><div className="svc-arr">&rarr;</div>
+                  <div className="svc-box end"><b>Lean 4</b><i>proof</i></div>
+                </div>
+                <div className="svc-row"><div className="svc-k">&#10003;</div><div><div className="svc-t">Zero <span className="svc-mono" style={{ fontWeight: 400 }}>sorry</span></div><div className="svc-d">No unproved steps left in the proof.</div></div></div>
+                <div className="svc-row"><div className="svc-k">&#10003;</div><div><div className="svc-t">Standard axioms only</div><div className="svc-d svc-mono">propext · Classical.choice · Quot.sound</div></div></div>
+                <div className="svc-row"><div className="svc-k">&#10003;</div><div><div className="svc-t">Scope stated explicitly</div><div className="svc-d">What is proved, under which assumptions, and what is not.</div></div></div>
+              </div>
             </div>
           </div>
 
-          <div className="sc-reveal lic-nda" style={{ transitionDelay: "1.1s" }}>
+          <div className="sc-reveal lic-nda" style={{ transitionDelay: "1.1s", marginTop: 20 }}>
             <div>
               <strong>Every report says what it does not claim.</strong>
               <p>Signed by a named engineer. No certifications sold, no guarantees implied. Our own modules are published the same way: preprints, and for UCAE a public evidence repository with offline verifiers.</p>
@@ -2029,7 +2090,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="sc-reveal lic-nda" style={{ transitionDelay: "1.1s" }}>
+          <div className="sc-reveal lic-nda" style={{ transitionDelay: "1.1s", marginTop: 20 }}>
             <div>
               <strong>Evidence is public. Source is NDA-first.</strong>
               <p>Preprints and evidence anyone can re-check are published openly. Source code and protected kernel logic are shared only under NDA, scoped per engagement.</p>
