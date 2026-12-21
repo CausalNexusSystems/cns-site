@@ -1727,17 +1727,6 @@ export default function Home() {
           </p>
         </div>
 
-        {/* Hero video — full width */}
-        <div className="hero-omega-video sc-reveal hv-wait">
-          <video
-            src="/cns_hero.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-          />
-        </div>
       </section>
 
       {/* ══════════════════════════════════════════════
